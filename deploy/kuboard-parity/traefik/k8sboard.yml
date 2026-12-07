@@ -2,7 +2,7 @@
 http:
   routers:
     k8sboard-api:
-      rule: "Host(`k8sboard.opic-dev.ccoe.tech`) && (PathPrefix(`/api`) || PathPrefix(`/health`) || Path(`/metrics`))"
+      rule: "Host(`k8sboard.opic-dev.ccoe.tech`) && (PathPrefix(`/api`) || PathPrefix(`/health`) || Path(`/metrics`) || PathPrefix(`/k8s-api`) || PathPrefix(`/k8s-upload`) || PathPrefix(`/k8s-download`))"
       entryPoints: [websecure]
       service: k8sboard-api
       priority: 100

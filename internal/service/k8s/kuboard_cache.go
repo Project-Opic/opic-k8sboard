@@ -12,6 +12,8 @@
 package k8s
 
 import (
+	"crypto/rand"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -88,6 +90,18 @@ func cacheTaskID(clusterID int64, def kuboardCacheDef) string {
 // cacheRowID 生成 kb_cluster_sync_data.id（varchar(64)），按 K8s UID 去重。
 func cacheRowID(clusterID int64, uid string) string {
 	return fmt.Sprintf("%d-%s", clusterID, uid)
+}
+
+// cacheLogID 生成 36 字符的 task_log id（varchar(36)）：参照站该列是 UUID，
+// 不能用 taskID+时间戳拼接（长资源名会超过 36 字符，触发 SQLSTATE 22001）。
+func cacheLogID() string {
+	var raw [16]byte
+	if _, err := rand.Read(raw[:]); err != nil {
+		return fmt.Sprintf("%036d", time.Now().UnixNano())
+	}
+	// 标准 UUID 形态 8-4-4-4-12，恰好 36 字符。
+	h := hex.EncodeToString(raw[:])
+	return h[0:8] + "-" + h[8:12] + "-" + h[12:16] + "-" + h[16:20] + "-" + h[20:32]
 }
 
 // cacheRecord 是写入 kb_cluster_sync_data 的一行（字段口径逐列对应参照 DDL）。
@@ -341,7 +355,7 @@ ON CONFLICT (cluster_id, k8s_api_version, k8s_resource_name) DO UPDATE SET
 	_, err = ops.Exec(`INSERT INTO kb_cluster_sync_task_log
 (id, cluster_sync_task_id, sync_type, request_url, response_code, response, create_time)
 VALUES ($1,$2,$3,$4,$5,$6,now())`,
-		fmt.Sprintf("%s-%d", cacheTaskID(clusterID, def), time.Now().UnixNano()),
+		cacheLogID(),
 		cacheTaskID(clusterID, def), def.SyncType, def.Path, 200,
 		fmt.Sprintf(`{"items":%d,"deleted":%d}`, len(rows), moved))
 	if err != nil {
