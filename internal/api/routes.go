@@ -291,6 +291,15 @@ func SetupRoutes(r *gin.Engine) {
 		authed.PUT("/flow/tasks/:id/urge", perm("flow:task:urge", flow.TaskUrge)...)
 	}
 
+	// Kuboard V4 兼容口：路径与响应包封对齐参照实现，认证沿用底座 JWT（差异 C101）。
+	kb := api.Group("", middleware.LoginRequired())
+	{
+		kb.GET("/cluster.kuboard.cn/v4/cluster", k8sapi.KuboardClusterList)
+		kb.GET("/cluster.kuboard.cn/v4/cluster-cache/cache-resources", k8sapi.KuboardCacheResources)
+		kb.GET("/cluster.kuboard.cn/v4/cluster-cache/select-cluster", k8sapi.KuboardSelectCluster)
+		kb.GET("/cluster.kuboard.cn/v4/cluster-cache/select-namespace", k8sapi.KuboardSelectNamespace)
+	}
+
 	// K8s 域：/api/v1 与底座 /api 并存，底座既有路由行为不变（A 层回归等价）。
 	v1 := r.Group("/api/v1")
 	k8sapi.Register(v1)

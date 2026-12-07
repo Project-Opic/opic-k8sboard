@@ -42,6 +42,7 @@ import {
 } from '@ant-design/icons'
 import { useSelector } from 'react-redux'
 import { authApi, type MenuItem } from '../api/auth'
+import { KUBOARD_RESOURCES } from '../api/kuboard'
 import { assistantApi } from '../api/assistant'
 import AIChatWorkspace from '../components/AIChatWorkspace'
 import { clearToken } from '../api/request'
@@ -176,6 +177,27 @@ const WORKBENCH_K8S_MENU: AntdMenuItem = {
   ],
 }
 
+/** Kuboard V4 兼容视图：菜单分组与叶子逐项取自参照站 login-menu（本轮核心闭环 27 项）。 */
+const KUBOARD_GROUPS = ['集群管理', '工作负载', '服务与网络', '配置与存储', '集群资源', '定制资源', '运维与可观测']
+const WORKBENCH_KUBOARD_MENU: AntdMenuItem = {
+  key: 'dir-kuboard-workbench',
+  icon: <CloudServerOutlined />,
+  label: 'Kuboard 视图',
+  children: [
+    { key: '/kuboard/clusters', icon: <CloudServerOutlined />, label: 'Kubernetes 集群' },
+    ...KUBOARD_GROUPS.map((group): AntdMenuItem => ({
+      key: `dir-kuboard-${group}`,
+      icon: <CloudServerOutlined />,
+      label: group,
+      children: KUBOARD_RESOURCES.filter((r) => r.group === group).map((r): AntdMenuItem => ({
+        key: `/kuboard/resources/${r.key}`,
+        icon: <UnorderedListOutlined />,
+        label: r.label,
+      })),
+    })),
+  ],
+}
+
 const WORKBENCH_DASHBOARD_MENU: AntdMenuItem = {
   key: '/k8s/dashboard',
   icon: <DashboardOutlined />,
@@ -212,6 +234,8 @@ const WORKBENCH_FIXED_LABELS: Record<string, string> = {
   '/k8s/statistics': '资源统计',
   '/k8s/audit': '操作审计',
   '/machines/servers': '机器列表',
+  '/kuboard/clusters': 'Kubernetes 集群',
+  ...Object.fromEntries(KUBOARD_RESOURCES.map((r) => [`/kuboard/resources/${r.key}`, r.label])),
 }
 
 function collectLabels(menus: MenuItem[], map: Map<string, string>) {
@@ -325,7 +349,7 @@ function WorkbenchShell() {
   ]
 
   const menuItems = useMemo(
-    () => [...buildMenuItems(filterWorkbenchMenus(menus)), WORKBENCH_DASHBOARD_MENU, WORKBENCH_K8S_MENU, WORKBENCH_MACHINE_MENU],
+    () => [...buildMenuItems(filterWorkbenchMenus(menus)), WORKBENCH_DASHBOARD_MENU, WORKBENCH_K8S_MENU, WORKBENCH_KUBOARD_MENU, WORKBENCH_MACHINE_MENU],
     [menus],
   )
 

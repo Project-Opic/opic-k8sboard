@@ -1,0 +1,12 @@
+{
+  "vcs": "git",
+  "commit": "fab6e6d100d73c68bd2c14a663929cf12ad8df0a",
+  "tree_hash": "17e92e4bd58a01a2cfb3f6e04a0a386b2c02c34f",
+  "commit_count": 1,
+  "head_subject": "2026-12-07 08:54:50 +0800 kuboard v4 reference snapshot 2026-12-07",
+  "dirty_files": 0,
+  "file_count": 6,
+  "repo": "/tmp/kuboard-porting/reference",
+  "locked_at": "2026-12-07T08:54:51",
+  "note": "kuboard:v4@sha256:44b8a942d98b... 闭源镜像快照"
+}

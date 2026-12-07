@@ -1,0 +1,173 @@
+GET	/k8s-api/{clusterId}/**	ClusterKubernetesApiProxy	
+PUT	/k8s-api/{clusterId}/**	ClusterKubernetesApiProxy	
+POST	/k8s-api/{clusterId}/**	ClusterKubernetesApiProxy	
+DELETE	/k8s-api/{clusterId}/**	ClusterKubernetesApiProxy	
+PATCH	/k8s-api/{clusterId}/**	ClusterKubernetesApiProxy	
+PUT	/api/system-config.kuboard.cn/v4/k8s-resources/disabled	K8sResource	更新禁用资源列表
+GET	/api/login.kuboard.cn/v4/user-key-secret/{uid}	LoginUserKeySecret	
+PUT	/api/login.kuboard.cn/v4/user-key-secret/{uid}	LoginUserKeySecret	
+PUT	/api/login.kuboard.cn/v4/user-key-secret/{uid}/status	LoginUserKeySecret	
+GET	/api/helm.kuboard.cn/v4/{clusterId}/namespaces/{ns}/releases/{name}	Helm	获取 Release 详情
+PUT	/api/helm.kuboard.cn/v4/{clusterId}/namespaces/{ns}/releases/{name}	Helm	升级 Release
+DELETE	/api/helm.kuboard.cn/v4/{clusterId}/namespaces/{ns}/releases/{name}	Helm	卸载 Release
+PUT	/api/helm.kuboard.cn/v4/chart-repos/{id}	HelmMarket	
+DELETE	/api/helm.kuboard.cn/v4/chart-repos/{id}	HelmMarket	
+PUT	/api/helm.kuboard.cn/v4/chart-repos/{id}/refresh	HelmMarket	
+GET	/api/config.kuboard.cn/v4/system-config/{uid}	SystemConfig	
+PUT	/api/config.kuboard.cn/v4/system-config/{uid}	SystemConfig	
+GET	/api/cluster.kuboard.cn/v4/cluster/{uid}	Cluster	
+PUT	/api/cluster.kuboard.cn/v4/cluster/{uid}	Cluster	修改集群的导入信息
+PUT	/api/cluster.kuboard.cn/v4/cluster/{uid}/config	Cluster	更新集群的非敏感配置（描述 / 时区 / NodePort 范围）。不修改导入凭据，不探活 apiserver。
+GET	/api/auth.kuboard.cn/v4/users/{uid}	User	
+PUT	/api/auth.kuboard.cn/v4/users/{uid}	User	
+PUT	/api/auth.kuboard.cn/v4/user-group/{uid}	UserGroup	
+GET	/api/auth.kuboard.cn/v4/role/{uid}	Role	
+PUT	/api/auth.kuboard.cn/v4/role/{uid}	Role	
+GET	/api/auth.kuboard.cn/v4/group/{uid}	Group	查看用户分组
+PUT	/api/auth.kuboard.cn/v4/group/{uid}	Group	更新用户分组
+POST	/k8s-upload/{clusterId}/api/v1/namespaces/{namespace}/pods/{pod}/files	容器文件上传	上传文件到容器
+POST	/api/mcp.kuboard.cn/v4/change-plans/{planId}/rollback	ChangePlan	回滚已 apply 的 step
+POST	/api/mcp.kuboard.cn/v4/change-plans/{planId}/reject	ChangePlan	拒绝 plan
+POST	/api/mcp.kuboard.cn/v4/change-plans/{planId}/approve	ChangePlan	批准 plan
+GET	/api/login.kuboard.cn/v4/user-key-secret	LoginUserKeySecret	
+POST	/api/login.kuboard.cn/v4/user-key-secret	LoginUserKeySecret	
+DELETE	/api/login.kuboard.cn/v4/user-key-secret	LoginUserKeySecret	
+POST	/api/login.kuboard.cn/v4/logout	Login	
+POST	/api/login.kuboard.cn/v4/login	Login	
+POST	/api/login.kuboard.cn/v4/login-update-profile	Login	
+POST	/api/login.kuboard.cn/v4/login-update-password	Login	
+POST	/api/login.kuboard.cn/v4/login-sync-failed/mute	Login	静音同步失败待办
+POST	/api/login.kuboard.cn/v4/login-sync-degraded/mute	Login	静音受限同步待办
+POST	/api/login.kuboard.cn/v4/login-refresh-token	Login	
+POST	/api/login.kuboard.cn/v4/login-mfa/recovery-codes/regenerate	LoginMfa	
+GET	/api/login.kuboard.cn/v4/login-mfa/enroll	LoginMfa	
+POST	/api/login.kuboard.cn/v4/login-mfa/enroll	LoginMfa	
+DELETE	/api/login.kuboard.cn/v4/login-mfa/enroll	LoginMfa	
+POST	/api/login.kuboard.cn/v4/login-backup-reminder/mute	Login	静音配置备份提醒
+GET	/api/license.kuboard.cn/v4/license	License	
+POST	/api/license.kuboard.cn/v4/license	License	
+GET	/api/helm.kuboard.cn/v4/{clusterId}/namespaces/{ns}/releases	Helm	列出 Helm Release
+POST	/api/helm.kuboard.cn/v4/{clusterId}/namespaces/{ns}/releases	Helm	安装 Release
+POST	/api/helm.kuboard.cn/v4/{clusterId}/namespaces/{ns}/releases/{name}/sessions/{sessionId}/cancel	Helm	取消 Helm 操作
+POST	/api/helm.kuboard.cn/v4/{clusterId}/namespaces/{ns}/releases/{name}/rollback	Helm	回滚 Release
+POST	/api/helm.kuboard.cn/v4/{clusterId}/namespaces/{ns}/releases/chart-upload	Helm	上传离线 Chart 包
+GET	/api/helm.kuboard.cn/v4/chart-repos	HelmMarket	
+POST	/api/helm.kuboard.cn/v4/chart-repos	HelmMarket	
+POST	/api/health.kuboard.cn/v4/diagnostics/request-size-probe	Diagnostics	上报请求长度预算探测结果
+POST	/api/health.kuboard.cn/v4/diagnostics/proxy-probe	Diagnostics	上报反向代理探测结果
+POST	/api/health.kuboard.cn/v4/diagnostics/actions	Diagnostics	执行一键修复动作
+GET	/api/config.kuboard.cn/v4/backup	Backup	导出配置快照
+POST	/api/config.kuboard.cn/v4/backup	Backup	导入配置快照
+POST	/api/cluster.kuboard.cn/v4/pods/ephemeral-containers	PodDebugContainer	注入调试容器
+POST	/api/cluster.kuboard.cn/v4/node-shell/start	NodeShell	启动 Node Shell
+GET	/api/cluster.kuboard.cn/v4/cluster	Cluster	
+POST	/api/cluster.kuboard.cn/v4/cluster	Cluster	导入集群。导入集群前，应使用 /api/cluster.kuboard.cn/v4/cluster/0/ping-apiserver 接口检查集群输入参数是否有效以及集群是否可以连通。
+DELETE	/api/cluster.kuboard.cn/v4/cluster	Cluster	
+POST	/api/cluster.kuboard.cn/v4/cluster/{uid}/restart-full-sync	Cluster	重启全量同步
+POST	/api/cluster.kuboard.cn/v4/cluster/{uid}/ping-apiserver	Cluster	校验集群的链接参数是否正确，是否可以正常调用 kubernetes 集群的 apiServer 接口
+POST	/api/cluster.kuboard.cn/v4/cluster/{uid}/certificates/refresh	Cluster	强制重新采集集群证书到期快照
+POST	/api/cluster.kuboard.cn/v4/cluster-cache/export	ClusterCacheExport	
+POST	/api/cd.kuboard.cn/v4/update-image-tag	CdApi	更新指定工作负载的镜像标签
+POST	/api/cd.kuboard.cn/v4/restart-workload	CdApi	重启指定的工作负载
+GET	/api/auth.kuboard.cn/v4/users	User	
+POST	/api/auth.kuboard.cn/v4/users	User	
+DELETE	/api/auth.kuboard.cn/v4/users	User	
+POST	/api/auth.kuboard.cn/v4/users/{uid}/unlock	User	
+POST	/api/auth.kuboard.cn/v4/users/{uid}/reset-password	User	
+POST	/api/auth.kuboard.cn/v4/users/{uid}/reset-mfa	User	
+POST	/api/auth.kuboard.cn/v4/users/prebind-oidc	User	
+GET	/api/auth.kuboard.cn/v4/user-group	UserGroup	
+POST	/api/auth.kuboard.cn/v4/user-group	UserGroup	
+DELETE	/api/auth.kuboard.cn/v4/user-group	UserGroup	
+GET	/api/auth.kuboard.cn/v4/role	Role	
+POST	/api/auth.kuboard.cn/v4/role	Role	
+DELETE	/api/auth.kuboard.cn/v4/role	Role	
+POST	/api/auth.kuboard.cn/v4/oidc/silent-refresh	OIDC Silent Refresh	
+POST	/api/auth.kuboard.cn/v4/oidc/logout	OIDC Silent Refresh	
+GET	/api/auth.kuboard.cn/v4/group	Group	查询用户分组
+POST	/api/auth.kuboard.cn/v4/group	Group	创建用户分组
+DELETE	/api/auth.kuboard.cn/v4/group	Group	删除用户分组
+GET	/api/auth.kuboard.cn/v4/group-role	GroupRole	
+POST	/api/auth.kuboard.cn/v4/group-role	GroupRole	
+DELETE	/api/auth.kuboard.cn/v4/group-role	GroupRole	
+POST	/api/anonymous.kuboard.cn/v4/oidc/logout	OIDC	
+POST	/api/anonymous.kuboard.cn/v4/oidc/finish	OIDC	
+POST	/api/anonymous.kuboard.cn/v4/oidc/backchannel-logout	OIDC Back-Channel Logout	
+GET	/k8s-download/{clusterId}/api/v1/namespaces/{namespace}/pods/{pod}/files	容器文件下载	下载容器内文件（流式）
+GET	/mcp-subscriptions/{subscriptionId}	mcp-resource-subscription-sse-controller	
+GET	/k8s-ws/request-size	Diagnostics	请求长度预算探测
+GET	/k8s-ws/reachability	Diagnostics	反向代理可达性探测
+GET	/k8s-proxy/{clusterId}/api/v1/namespaces/{namespace}/{resource}/{name}/proxy-discover/{port}	ClusterKuboardProxy	
+GET	/api/system-config.kuboard.cn/v4/k8s-resources/menu-tree	K8sResource	查询全量菜单树
+GET	/api/system-config.kuboard.cn/v4/k8s-resources/disableable	K8sResource	查询可禁用资源清单
+GET	/api/mcp.kuboard.cn/v4/change-plans	ChangePlan	列出变更待审批 plans
+GET	/api/mcp.kuboard.cn/v4/change-plans/{planId}	ChangePlan	获取 plan 详情
+DELETE	/api/mcp.kuboard.cn/v4/change-plans/{planId}	ChangePlan	删除 plan
+GET	/api/mcp.kuboard.cn/v4/change-plans/task-summary	ChangePlan	任务分组摘要
+GET	/api/login.kuboard.cn/v4/login-todo-list	Login	
+GET	/api/login.kuboard.cn/v4/login-sync-failed/status	Login	查询同步失败待办状态
+GET	/api/login.kuboard.cn/v4/login-password-policy	Login	
+GET	/api/login.kuboard.cn/v4/login-menu	Login	
+GET	/api/login.kuboard.cn/v4/login-list-user-group	Login	
+GET	/api/login.kuboard.cn/v4/login-get-profile	Login	
+GET	/api/login.kuboard.cn/v4/login-backup-reminder/status	Login	查询配置备份提醒状态
+GET	/api/license.kuboard.cn/v4/license/{uid}	License	
+DELETE	/api/license.kuboard.cn/v4/license/{uid}	License	
+GET	/api/k8s.kuboard.cn/v4/list-nodes	ListK8sNodes	
+GET	/api/helm.kuboard.cn/v4/{clusterId}/namespaces/{ns}/releases/{name}/revisions	Helm	获取 Revision 历史
+GET	/api/helm.kuboard.cn/v4/{clusterId}/namespaces/{ns}/releases/{name}/revisions/{revision}/values	Helm	获取 Revision Values
+GET	/api/helm.kuboard.cn/v4/{clusterId}/namespaces/{ns}/releases/{name}/revisions/{revision}/notes	Helm	获取 Revision Notes
+GET	/api/helm.kuboard.cn/v4/{clusterId}/namespaces/{ns}/releases/{name}/revisions/{revision}/manifest	Helm	获取 Revision Manifest
+GET	/api/helm.kuboard.cn/v4/{clusterId}/namespaces/{ns}/releases/{name}/resources	Helm	获取 Release 资源状态
+GET	/api/helm.kuboard.cn/v4/{clusterId}/namespaces/{ns}/releases/{name}/managed-resources	Helm	获取 Release 管理的 K8s 对象
+GET	/api/helm.kuboard.cn/v4/{clusterId}/namespaces/{ns}/releases/{name}/events	Helm	SSE 事件流
+GET	/api/helm.kuboard.cn/v4/{clusterId}/namespaces/{ns}/charts/{repo}/{name}/values-schema	HelmMarket	获取 Chart Values Schema
+GET	/api/helm.kuboard.cn/v4/charts	HelmMarket	
+GET	/api/helm.kuboard.cn/v4/charts/{repo}/{name}/versions	HelmMarket	
+GET	/api/helm.kuboard.cn/v4/charts/{repo}/{name}/values	HelmMarket	
+GET	/api/helm.kuboard.cn/v4/charts/{repo}/{name}/readme	HelmMarket	
+GET	/api/helm.kuboard.cn/v4/charts/{repo}/{name}/chart-info	HelmMarket	获取 Chart.yaml 完整元信息
+GET	/api/health.kuboard.cn/v4/diagnostics	Diagnostics	获取平台健康诊断快照
+GET	/api/config.kuboard.cn/v4/system-config	SystemConfig	
+GET	/api/cluster.kuboard.cn/v4/node-shell	NodeShell	列取活跃 Shell
+GET	/api/cluster.kuboard.cn/v4/k8s-capability	K8sCapability	查询集群 capability
+GET	/api/cluster.kuboard.cn/v4/cluster/{uid}/sync-task-logs	Cluster	列出某个同步任务最近的日志，用于排查同步失败原因
+GET	/api/cluster.kuboard.cn/v4/cluster/{uid}/certificates	Cluster	读取集群证书到期快照（apiserver 服务端证书、Kuboard 客户端证书、集群 CA）
+GET	/api/cluster.kuboard.cn/v4/cluster-cache	ClusterCache	
+GET	/api/cluster.kuboard.cn/v4/cluster-cache/select-namespace	ClusterCache	
+GET	/api/cluster.kuboard.cn/v4/cluster-cache/select-cluster	ClusterCache	
+GET	/api/cluster.kuboard.cn/v4/cluster-cache/searchable-types	ClusterCache	
+GET	/api/cluster.kuboard.cn/v4/cluster-cache/search	ClusterCache	
+GET	/api/cluster.kuboard.cn/v4/cluster-cache/resource-name-to-kind	ClusterCache	
+GET	/api/cluster.kuboard.cn/v4/cluster-cache/request-on-nodes	ClusterCache	
+GET	/api/cluster.kuboard.cn/v4/cluster-cache/prometheus/query-range	ClusterCache	
+GET	/api/cluster.kuboard.cn/v4/cluster-cache/prometheus/location	ClusterCache	
+GET	/api/cluster.kuboard.cn/v4/cluster-cache/pod-count-on-nodes	ClusterCache	
+GET	/api/cluster.kuboard.cn/v4/cluster-cache/node-summary	ClusterCache	
+GET	/api/cluster.kuboard.cn/v4/cluster-cache/metrics-server/pods	ClusterCache	
+GET	/api/cluster.kuboard.cn/v4/cluster-cache/metrics-server/nodes	ClusterCache	
+GET	/api/cluster.kuboard.cn/v4/cluster-cache/metrics-server/dashboard	ClusterCache	
+GET	/api/cluster.kuboard.cn/v4/cluster-cache/list-ingress-controllers	ClusterCache	获取 Ingress Controller 候选列表
+GET	/api/cluster.kuboard.cn/v4/cluster-cache/label-keys	ClusterCache	
+GET	/api/cluster.kuboard.cn/v4/cluster-cache/kind-to-resource-name	ClusterCache	
+GET	/api/cluster.kuboard.cn/v4/cluster-cache/direct	ClusterCache	
+GET	/api/cluster.kuboard.cn/v4/cluster-cache/crd-printer-columns	ClusterCache	
+GET	/api/cluster.kuboard.cn/v4/cluster-cache/cluster-namespace-tree	ClusterCache	
+GET	/api/cluster.kuboard.cn/v4/cluster-cache/check-resource-available	ClusterCache	
+GET	/api/cluster.kuboard.cn/v4/cluster-cache/cache-status	ClusterCache	
+GET	/api/cluster.kuboard.cn/v4/cluster-cache/cache-resources	ClusterCache	
+GET	/api/cluster.kuboard.cn/v4/cluster-cache/cache-data-count	ClusterCache	
+GET	/api/auth.kuboard.cn/v4/users/{uid}/review-access-rule	User	
+GET	/api/auth.kuboard.cn/v4/group/{uid}/review-access-rule	Group	查看用户分组的授权规则
+GET	/api/auth.kuboard.cn/v4/authority-option	AuthorityOption	查询可选操作
+GET	/api/auth.kuboard.cn/v4/authority-option/catalog	AuthorityOption	查询业务视图授权目录
+GET	/api/audit.kuboard.cn/v4/revision-history	AuditEvent	
+GET	/api/audit.kuboard.cn/v4/audit-event	AuditEvent	
+GET	/api/audit.kuboard.cn/v4/audit-event/{uid}	AuditEvent	
+GET	/api/audit.kuboard.cn/v4/audit-event/session-summary	AuditEvent	MCP 操作按会话聚合
+GET	/api/anonymous.kuboard.cn/v4/oidc/login-start	OIDC	
+GET	/api/anonymous.kuboard.cn/v4/oidc/callback	OIDC	
+GET	/api/anonymous.kuboard.cn/v4/login-config	Anonymous	
+GET	/api/anonymous.kuboard.cn/v4/branding	Anonymous	
+DELETE	/api/cluster.kuboard.cn/v4/node-shell/{podName}	NodeShell	清理 Node Shell
+DELETE	/api/cluster.kuboard.cn/v4/cluster-cache/cluster-cache	ClusterCache	

@@ -53,6 +53,9 @@ import Helm from '../pages/k8s/Helm'
 import Statistics from '../pages/k8s/Statistics'
 import Audit from '../pages/k8s/Audit'
 import K8sResourcePage, { RESOURCE_PAGE_CONFIGS } from '../pages/k8s/K8sResourcePage'
+import KuboardClustersPage from '../pages/kuboard/KuboardClustersPage'
+import KuboardResourcePage from '../pages/kuboard/KuboardResourcePage'
+import { KUBOARD_RESOURCES } from '../api/kuboard'
 import TenantPackages from '../admin/pages/system/TenantPackages'
 // 消息中心
 import InboxManage from '../admin/pages/msg/InboxManage'
@@ -199,6 +202,15 @@ export default function AppRoutes() {
         <Route path="k8s/resources" element={<ResourceList />} />
         <Route path="k8s/governance" element={<Governance />} />
         <Route path="k8s/deployments" element={<DeploymentList />} />
+        {/* Kuboard V4 兼容视图：本轮核心闭环，逐资源页复用同一组件 */}
+        <Route path="kuboard/clusters" element={<KuboardClustersPage />} />
+        {KUBOARD_RESOURCES.map((r) => (
+          <Route
+            key={r.key}
+            path={`kuboard/resources/${r.key}`}
+            element={<KuboardResourcePage config={{ resource: r.key, title: r.label, namespaced: ['nodes', 'namespaces', 'storageclasses', 'persistentvolumes', 'ingressclasses', 'clusterroles', 'clusterrolebindings', 'customresourcedefinitions'].indexOf(r.key) < 0 }} />}
+          />
+        ))}
         {/* 机器管理：独立顶层菜单，路径对齐上游 machines/servers */}
         <Route path="machines/servers" element={<MachineList />} />
       </Route>
