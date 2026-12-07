@@ -548,11 +548,19 @@ func KuboardResourceList(q ResourceQuery) (map[string]any, error) {
 	if !ok {
 		return nil, fmt.Errorf("未知的资源类别：%s", q.Resource)
 	}
-	r, err := newK8sRESTForCluster(q.ClusterID)
-	if err != nil {
-		return nil, err
+	var rows []map[string]any
+	var err error
+	if q.Cached {
+		// T002：从 kb_cluster_sync_data 持久化缓存读取，不直连 K8s API。
+		rows, err = KuboardCachedObjects(q.ClusterID, q.Resource, q.Namespace)
+	} else {
+		var r *k8sREST
+		r, err = newK8sRESTForCluster(q.ClusterID)
+		if err != nil {
+			return nil, err
+		}
+		rows, err = r.list(kuboardPath(def, q.Namespace))
 	}
-	rows, err := r.list(kuboardPath(def, q.Namespace))
 	if err != nil {
 		// 参照集群未安装可选 CRD（如 Gateway API）时仍返回该资源的空表结构，
 		// 让兼容视图保持与参照站一致的列语义，而不是回退到通用默认列。

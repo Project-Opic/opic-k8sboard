@@ -35,6 +35,20 @@ const COLUMN_FIELDS: Record<string, keyof KuboardResourceRow> = {
   'Image Tag': 'image_tag', 'Creation Timestamp': 'creation_timestamp',
 }
 
+/** YAML apply 目标路径：与后端 kuboardResources 定义一致（%s 为命名空间占位）。 */
+const RESOURCE_API_PATHS: Record<string, { path: string; namespaced: boolean }> = {
+  nodes: { path: '/api/v1/nodes', namespaced: false },
+  namespaces: { path: '/api/v1/namespaces', namespaced: false },
+  deployments: { path: '/apis/apps/v1/namespaces/%s/deployments', namespaced: true },
+  statefulsets: { path: '/apis/apps/v1/namespaces/%s/statefulsets', namespaced: true },
+  daemonsets: { path: '/apis/apps/v1/namespaces/%s/daemonsets', namespaced: true },
+  pods: { path: '/api/v1/namespaces/%s/pods', namespaced: true },
+  services: { path: '/api/v1/namespaces/%s/services', namespaced: true },
+  configmaps: { path: '/api/v1/namespaces/%s/configmaps', namespaced: true },
+  secrets: { path: '/api/v1/namespaces/%s/secrets', namespaced: true },
+  ingresses: { path: '/apis/networking.k8s.io/v1/namespaces/%s/ingresses', namespaced: true },
+}
+
 const statusColor = (value: string): string => {
   const s = (value || '').toLowerCase()
   if (['ready', 'running', 'active', 'bound', 'complete', 'success', 'healthy'].includes(s)) return 'green'
@@ -67,6 +81,7 @@ export default function KuboardResourcePage({ config }: { config: KuboardPageCon
   const [loading, setLoading] = useState(false)
   const [detail, setDetail] = useState<Record<string, unknown> | null>(null)
   const [editor, setEditor] = useState<{ row: KuboardResourceRow; text: string } | null>(null)
+  const [yamlEditor, setYamlEditor] = useState<{ text: string } | null>(null)
 
   useEffect(() => {
     clusterApi.list({ page: 1, size: 200 }).then((res) => {
@@ -87,7 +102,7 @@ export default function KuboardResourcePage({ config }: { config: KuboardPageCon
     setLoading(true)
     try {
       const res = await kuboardApi.resources(config.resource, {
-        cluster, namespace: query.namespace, q: query.q, page,
+        cluster, namespace: query.namespace, q: query.q, page, cached,
       })
       setRows(res?.items || [])
       setColumns(res?.columns || [])
@@ -97,7 +112,7 @@ export default function KuboardResourcePage({ config }: { config: KuboardPageCon
     } finally {
       setLoading(false)
     }
-  }, [cluster, config.resource, page, query])
+  }, [cluster, config.resource, page, query, cached])
 
   useEffect(() => { void load() }, [load])
 
@@ -131,6 +146,23 @@ export default function KuboardResourcePage({ config }: { config: KuboardPageCon
       void load()
     } catch {
       message.error('保存失败：请检查 JSON 或权限')
+    }
+  }
+
+  const saveYaml = async () => {
+    if (!yamlEditor || !cluster) return
+    // 从 YAML 首行解析 kind/apiVersion 至少需要目标路径；用当前资源路径作为默认。
+    const def = RESOURCE_API_PATHS[config.resource]
+    if (!def) { message.error('该资源暂不支持 YAML apply'); return }
+    const ns = namespace || 'default'
+    const apiPath = def.namespaced ? `${def.path.replace('%s', ns)}` : def.path
+    try {
+      await kuboardApi.proxyApply(cluster, apiPath, yamlEditor.text)
+      message.success('YAML 已应用')
+      setYamlEditor(null)
+      void load()
+    } catch {
+      message.error('应用失败：请检查 YAML 或权限')
     }
   }
 
@@ -189,8 +221,11 @@ export default function KuboardResourcePage({ config }: { config: KuboardPageCon
         <Card
           title={<span>{config.title}</span>}
           extra={<Space>
-            <Tooltip title="参照实现的缓存同步由后台 watch 完成，本兼容视图直连 K8s API">
+            <Tooltip title={cached ? '当前读取 kb_cluster_sync_data 持久化缓存（后台 watch/polling 同步）' : '直连 K8s API；开启 Cached 读取持久化缓存'}>
               <Button size="small" type={cached ? 'primary' : 'default'} onClick={() => setCached(!cached)}>Cached</Button>
+            </Tooltip>
+            <Tooltip title="以 YAML 原文透传到 K8s API（application/yaml）">
+              <Button size="small" onClick={() => setYamlEditor({ text: '' })}>YAML</Button>
             </Tooltip>
             <Button size="small" type={scope === 'multi' ? 'primary' : 'default'} onClick={() => { setScope('multi'); setQuery((q) => ({ ...q, namespace: undefined })); setPage(1) }}>Multi-scope</Button>
             <Button size="small" type={scope === 'single' ? 'primary' : 'default'} onClick={() => setScope('single')}>Single scope</Button>
@@ -249,6 +284,17 @@ export default function KuboardResourcePage({ config }: { config: KuboardPageCon
       </Modal>
       <Modal title={`编辑 ${editor?.row.name || ''}`} open={!!editor} onOk={() => void saveEditor()} onCancel={() => setEditor(null)} width={860}>
         <Input.TextArea rows={22} value={editor?.text || ''} onChange={(e) => setEditor(editor ? { ...editor, text: e.target.value } : null)} />
+      </Modal>
+      <Modal title={`以 YAML 创建 / 应用（${config.resource}）`} open={!!yamlEditor} onOk={() => void saveYaml()} onCancel={() => setYamlEditor(null)} width={860}>
+        <Input.TextArea
+          rows={22}
+          placeholder={'apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: example\n  namespace: default\ndata:\n  key: value'}
+          value={yamlEditor?.text || ''}
+          onChange={(e) => setYamlEditor(yamlEditor ? { ...yamlEditor, text: e.target.value } : { text: e.target.value })}
+        />
+        <p style={{ fontSize: 12, color: '#888', marginTop: 8 }}>
+          原文经 /k8s-api/&#123;clusterId&#125;/** 透明代理提交，Content-Type 为 application/yaml；目标路径由当前资源与所选命名空间决定。
+        </p>
       </Modal>
     </>
   )

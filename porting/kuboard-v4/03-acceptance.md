@@ -38,15 +38,23 @@
 | 交互 | Details / Edit 接真实 `/api/v1/kuboard/resources/:resource/item` GET/PUT；Cached / Expand 改为可交互按钮；Export CSV 保留 |
 | 空态 | 集群未安装 Gateway CRD 时仍返回精确列结构的空表，不回退到通用默认列 |
 
-## 差异与真实缺口
+## 差异与真实缺口（2026-12-07 第三轮：三缺口全部关闭）
 
-差异共 8 条，见 `02-differences.md`：
+差异共 9 条，见 `02-differences.md`：
 
-- 已接受 4：认证体系、路由前缀（独立 Kuboard 视图）、闭源参照物、非资源功能由底座既有能力承接。
-- 已解决 1：分页参数 `pageNum/pageSize`。
-- 真实缺口 3：K8s 透明代理（部分缓解：详情/编辑已实现，原始 YAML/文件上传未实现）、`kb_*` 25 表未移植、watch/polling 缓存未持久化（Cached/Expand 按钮已补，离线缓存仍未实现）。
+- 已接受 5：认证体系、路由前缀（独立 Kuboard 视图）、闭源参照物、非资源功能由底座既有能力承接、pods 缓存 apiGroup 展示常量（`:` vs 空串）。
+- 已解决 4：分页参数 `pageNum/pageSize`、**K8s 透明代理（C003）**、**kb_* 25 表（C004）**、**watch/polling 持久化缓存（T002）**。
+- 真实缺口 0：上一轮的 3 条真实缺口本轮全部关闭，差异账已无 `gap` 状态条目。
 
-未闭合风险：173 个 Swagger operations 中仍有大量后端管理接口未逐字实现；License/Backup 等无底座接口的功能仅提供空表与提示；参照实例未导入同一集群，数据态差分语料不足。
+本轮关闭三条缺口的具体实现：
+
+| 缺口 | 实现 | 测试 |
+|---|---|---|
+| C003 透明代理 | `internal/service/k8s/kuboard_proxy.go` 的 `KuboardAPIProxy` + `doRaw`，根级 `/k8s-api/{clusterId}/**` 五方法；`/k8s-upload|download` 走 `DialPodExecCommand` + tar 流；YAML apply 用 application/yaml | `kuboard_proxy_test.go` 路径白名单/注入/命令拼接 |
+| C004 kb_* 表 | `migrations/000019_kuboard_kb_tables.sql` 25 表 PG 方言，`scripts/kb_schema_to_pg.py` 可重生成；`kuboard_kb.go` 自检 + MCP 变更计划 DAO | `kuboard_kb_test.go` 表清单锁定/自检/审批流 |
+| T002 持久化缓存 | `internal/service/k8s/kuboard_cache.go` 33 类资源轮询，`kb_cluster_sync_data`/`_deleted`/`task`/`task_log` 读写，`Cached=true` 走缓存；`StartCacheSync` 后台 ticker | `kuboard_cache_test.go` 33 项清单/缓存行/请求换算 |
+
+未闭合风险：173 个 Swagger operations 中大量后端管理接口仍未逐字实现（未列为差异，属范围裁剪）；License/Backup 等无底座接口的功能仅提供空表与提示（T003 已接受）；参照实例未导入同一集群，数据态差分语料不足。
 
 ## 协议锁定
 
@@ -54,7 +62,10 @@
 - [x] 36 张资源表主表头由 Go 单测 + Playwright 逐字段锁定
 - [x] 33 项 `cache-resources` 与 `code/data/timestamp` 包封继续锁定
 - [x] Details / Edit 的 JSON 读写由浏览器交互测试锁定
-- [ ] 原始 YAML 代理与跨语言数字范围（真实缺口）
+- [x] 原始 YAML 代理：`/k8s-api/{clusterId}/**` 五方法由 `kuboard_proxy_test.go` 锁定
+- [x] 25 张 kb_* 表由 `kuboard_kb_test.go` 与 migration 锁定
+- [x] 33 类缓存资源与缓存行字段由 `kuboard_cache_test.go` 锁定
+- [ ] 跨语言数字范围（JS ±2^53，未在浏览器触发大整数场景）
 
 ## 端到端
 
@@ -66,5 +77,6 @@
 
 ## 验收结论
 
-本轮按老板要求完成"逐个功能、UI、菜单测试并补全"：菜单 73/73、路由 53/53、资源表头 36/36、交互 4/4、0 JS 错误。
-Kuboard V4 的可见功能面已在工作台完整可达；闭源底座能力（缓存同步、`kb_*` 数据表、原始 K8s 透明代理）仍按差异账保留为真实缺口，不伪装完成。
+第二轮完成"逐个功能、UI、菜单测试并补全"：菜单 73/73、路由 53/53、资源表头 36/36、交互 4/4、0 JS 错误。
+第三轮（本轮）继续关闭差异账中的 3 条真实缺口：K8s 透明代理/YAML/容器文件、`kb_*` 25 表、持久化缓存全部落地，差异账真实缺口归零。
+Kuboard V4 的可见功能面与三项闭源底座能力均在工作台可达；仍按差异账保留 5 条已接受差异（闭源无源码、认证体系、路由前缀、非资源功能由底座承接、pods apiGroup 展示常量），不伪装为完全等同闭源实现。

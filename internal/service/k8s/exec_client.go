@@ -46,6 +46,78 @@ func DialPodExec(clusterID int64, namespace, pod, container string) (*ExecConn, 
 	return dialPodExec(clusterID, namespace, pod, container)
 }
 
+// DialPodExecCommand 以一次性命令方式打开 exec 子资源（tty=false，stdin/stdout/stderr 全开）。
+// 与交互式 shell 不同：文件传输要求字节流不被 TTY 行处理/回显污染，也不读取首屏提示符。
+// 供 Kuboard 容器文件读写（差异 C003）使用。
+func DialPodExecCommand(clusterID int64, namespace, pod, container string, command []string) (*ExecConn, error) {
+	if len(command) == 0 {
+		return nil, errors.New("exec 命令为空")
+	}
+	info, err := newK8sConnInfo(clusterID)
+	if err != nil {
+		return nil, err
+	}
+	server, err := url.Parse(info.server)
+	if err != nil || server.Host == "" {
+		return nil, errors.New("kubeconfig 中的 API Server 地址不合法")
+	}
+	return dialPodExecCommandRaw(info, server, namespace, pod, container, command)
+}
+
+// dialPodExecCommandRaw 与 dialPodExecWithCommand 同协议，但 tty=false 且不探测首屏。
+func dialPodExecCommandRaw(info *k8sConnInfo, server *url.URL, namespace, pod, container string, command []string) (*ExecConn, error) {
+	query := url.Values{}
+	query.Set("stdin", "true")
+	query.Set("stdout", "true")
+	query.Set("stderr", "true")
+	query.Set("tty", "false")
+	for _, arg := range command {
+		query.Add("command", arg)
+	}
+	if container != "" {
+		query.Set("container", container)
+	}
+	p := fmt.Sprintf("/api/v1/namespaces/%s/pods/%s/exec?%s",
+		url.PathEscape(namespace), url.PathEscape(pod), query.Encode())
+
+	dialer := &net.Dialer{Timeout: execDialTimeout}
+	rawConn, err := tlsDial(dialer, server, info.tlsConfig)
+	if err != nil {
+		return nil, fmt.Errorf("连接 K8s API Server 失败：%w", err)
+	}
+	conn := &ExecConn{raw: rawConn, rw: bufio.NewReadWriter(bufio.NewReader(rawConn), bufio.NewWriter(rawConn))}
+	fail := func(err error) (*ExecConn, error) {
+		_ = rawConn.Close()
+		return nil, err
+	}
+	keyBytes := make([]byte, 16)
+	if _, err := rand.Read(keyBytes); err != nil {
+		return fail(err)
+	}
+	key := base64.StdEncoding.EncodeToString(keyBytes)
+	var req strings.Builder
+	fmt.Fprintf(&req, "GET %s HTTP/1.1\r\n", p)
+	fmt.Fprintf(&req, "Host: %s\r\n", server.Host)
+	req.WriteString("Upgrade: websocket\r\nConnection: Upgrade\r\n")
+	fmt.Fprintf(&req, "Sec-WebSocket-Key: %s\r\n", key)
+	req.WriteString("Sec-WebSocket-Version: 13\r\n")
+	fmt.Fprintf(&req, "Sec-WebSocket-Protocol: %s\r\n", execSubprotocol)
+	if info.token != "" {
+		fmt.Fprintf(&req, "Authorization: Bearer %s\r\n", info.token)
+	}
+	req.WriteString("\r\n")
+	if _, err := conn.rw.WriteString(req.String()); err != nil {
+		return fail(err)
+	}
+	if err := conn.rw.Flush(); err != nil {
+		return fail(err)
+	}
+	if err := conn.verifyHandshake(key); err != nil {
+		return fail(err)
+	}
+	return conn, nil
+}
+
 // ExecPreflight 是 execPreflight 的导出入口。
 func ExecPreflight(clusterID int64) error { return execPreflight(clusterID) }
 

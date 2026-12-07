@@ -23,6 +23,7 @@ type ResourceQuery struct {
 	Status    string
 	Kind      string
 	Page      int
+	Cached    bool // Kuboard V4 兼容：从 kb_cluster_sync_data 持久化缓存读取（差异 T002）
 }
 
 var resourceGroups = map[string]bool{

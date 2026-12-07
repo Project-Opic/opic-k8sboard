@@ -1,4 +1,4 @@
-import { http } from './request'
+import { http, rawHttp } from './request'
 
 /** Kuboard V4 兼容视图的资源行；字段名对齐参照站表格列语义。 */
 export interface KuboardResourceRow {
@@ -78,7 +78,7 @@ export const KUBOARD_RESOURCES = [
 ] as const
 
 export const kuboardApi = {
-  resources(resource: string, params: { cluster?: number; namespace?: string; q?: string; page?: number }) {
+  resources(resource: string, params: { cluster?: number; namespace?: string; q?: string; page?: number; cached?: boolean }) {
     return http.get<KuboardResourceResult>(`/api/v1/kuboard/resources/${resource}`, params)
   },
   namespaceOptions(cluster?: number) {
@@ -89,5 +89,38 @@ export const kuboardApi = {
   },
   patch(resource: string, data: { cluster?: number; namespace?: string; name: string; patch: Record<string, unknown> }) {
     return http.put<Record<string, unknown>>(`/api/v1/kuboard/resources/${resource}/item`, data)
+  },
+
+  // ---- Kuboard V4 透明代理（差异 C003）：YAML apply / 原始对象读写 ----
+  /** 读取任意 K8s API 路径（原样返回 K8s 对象或列表）。 */
+  proxyGet(cluster: number | undefined, apiPath: string, params?: Record<string, string | number | boolean | undefined>) {
+    return rawHttp.request<unknown>({
+      url: `/k8s-api/${cluster ?? 0}${apiPath}`,
+      method: 'GET',
+      params,
+    })
+  },
+  /** 以 YAML/JSON 原文创建或更新资源（application/yaml 由 K8s API Server 解码）。 */
+  proxyApply(cluster: number | undefined, apiPath: string, yaml: string, method: 'POST' | 'PUT' | 'PATCH' = 'POST') {
+    return rawHttp.request<unknown>({
+      url: `/k8s-api/${cluster ?? 0}${apiPath}`,
+      method,
+      data: yaml,
+      headers: { 'Content-Type': 'application/yaml; charset=utf-8' },
+    })
+  },
+
+  // ---- 持久化缓存（差异 T002）：兼容口是 code/data/timestamp 包封，用裸实例取 data ----
+  cacheStatus(cluster?: number) {
+    return rawHttp.request<{ code: number; data: { cachedRows: number; items: Array<Record<string, unknown>> } }>({
+      url: '/api/cluster.kuboard.cn/v4/cluster-cache/cache-status',
+      method: 'GET', params: { clusterId: cluster },
+    })
+  },
+  restartFullSync(cluster: number) {
+    return rawHttp.request<{ code: number; data: { cachedRows: number; failed: number } }>({
+      url: `/api/cluster.kuboard.cn/v4/cluster/${cluster}/restart-full-sync`,
+      method: 'POST', data: {},
+    })
   },
 }

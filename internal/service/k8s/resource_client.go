@@ -175,6 +175,59 @@ func (r *k8sREST) do(method, path string, body any, out any) error {
 	return json.Unmarshal(payload, out)
 }
 
+// K8sRawResponse 是透明代理的原始响应：保留状态码与关键响应头，
+// body 不经过 JSON 解码（YAML / 二进制 / text 日志均原样透传）。
+type K8sRawResponse struct {
+	Status int
+	Header http.Header
+	Body   []byte
+}
+
+// doRaw 发送一次原始 REST 请求，逐字透传 method/path/query/body/Content-Type。
+// 供 Kuboard V4 的 /k8s-api/{clusterId}/** 透明代理使用（差异 C003）：
+// 不假设 body 是 JSON，也不假设响应是 JSON，因此 YAML apply、日志流、
+// 任意子资源代理都能以与参照站一致的线路形状工作。
+func (r *k8sREST) doRaw(method, path, rawQuery, contentType string, body []byte) (*K8sRawResponse, error) {
+	target := r.server + path
+	if rawQuery != "" {
+		target += "?" + rawQuery
+	}
+	var reader io.Reader
+	if len(body) > 0 {
+		reader = bytes.NewReader(body)
+	}
+	req, err := http.NewRequest(method, target, reader)
+	if err != nil {
+		return nil, err
+	}
+	if r.token != "" {
+		req.Header.Set("Authorization", "Bearer "+r.token)
+	}
+	if contentType != "" {
+		req.Header.Set("Content-Type", contentType)
+	}
+	resp, err := r.client.Do(req)
+	if err != nil {
+		return nil, err
+	}
+	defer resp.Body.Close()
+	payload, err := io.ReadAll(io.LimitReader(resp.Body, k8sBodyLimit+1))
+	if err != nil {
+		return nil, err
+	}
+	if len(payload) > k8sBodyLimit {
+		return nil, fmt.Errorf("K8s API %s 响应超过 %d MiB 上限，请缩小查询范围", path, k8sBodyLimit>>20)
+	}
+	// 只透传对前端解析有意义的响应头，避免把 hop-by-hop / 内部追踪头回显。
+	header := make(http.Header)
+	for _, key := range []string{"Content-Type", "Resource-Version", "Kubernetes-Pod-Ready", "Audit-Id"} {
+		if v := resp.Header.Get(key); v != "" {
+			header.Set(key, v)
+		}
+	}
+	return &K8sRawResponse{Status: resp.StatusCode, Header: header, Body: payload}, nil
+}
+
 // list 读取一个资源列表路径的 items（K8s list 响应统一是 {"items":[...]}）。
 func (r *k8sREST) list(path string) ([]map[string]any, error) {
 	var raw struct {

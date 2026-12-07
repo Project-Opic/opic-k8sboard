@@ -24,6 +24,7 @@ import (
 	"gitcode.com/opic-ontology/opic-techbase/internal/middleware"
 	"gitcode.com/opic-ontology/opic-techbase/internal/pkg/ontology"
 	"gitcode.com/opic-ontology/opic-techbase/internal/service"
+	k8ssvc "gitcode.com/opic-ontology/opic-techbase/internal/service/k8s"
 	"gitcode.com/opic-ontology/opic-techbase/internal/store"
 	"gitcode.com/opic-ontology/opic-techbase/pkg/graceful"
 	"gitcode.com/opic-ontology/opic-techbase/pkg/llmcfg"
@@ -68,6 +69,11 @@ func main() {
 	}
 	// 系统监控:进程内调度器(指标采样/告警评估/链路清理;任务粒度 1 分钟)
 	service.StartScheduler()
+
+	// Kuboard V4 兼容缓存:后台 ticker 轮询 33 类资源写入 kb_cluster_sync_data(差异 T002)
+	if strings.EqualFold(os.Getenv("KUBOARD_CACHE_SYNC"), "true") {
+		k8ssvc.StartCacheSync(5 * time.Minute)
+	}
 
 	// metrics
 	metrics.SetEnabled(config.Config.Metrics.Enabled)
@@ -146,6 +152,7 @@ func main() {
 
 	sd.Register("http", func(ctx context.Context) error { return srv.Shutdown(ctx) })
 	sd.Register("monitor-scheduler", func(ctx context.Context) error { service.StopScheduler(); return nil })
+	sd.Register("kuboard-cache-sync", func(ctx context.Context) error { k8ssvc.StopCacheSync(); return nil })
 	sd.Register("redis", func(ctx context.Context) error { redisx.Close(); return nil })
 	sd.Register("infra", func(ctx context.Context) error { infra.Close(); return nil })
 

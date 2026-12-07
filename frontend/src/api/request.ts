@@ -88,3 +88,33 @@ export const http = {
     return instance.delete(path) as unknown as Promise<T>
   },
 }
+
+/**
+ * 裸请求实例：Kuboard V4 透明代理 /k8s-api/** 返回的是 K8s 原生 JSON，
+ * 兼容口返回 code/data/timestamp，都不带底座 returnInfo/SUC0000 包封。
+ * 该实例只注入 token 与 401 跳转，不解包成功响应。
+ */
+const raw = axios.create({ baseURL: '', timeout: 30000, transformResponse: [(data) => {
+  try { return JSON.parse(data) } catch { return data }
+}] })
+raw.interceptors.request.use((config: InternalAxiosRequestConfig) => {
+  const token = getToken()
+  if (token) config.headers.Authorization = `Bearer ${token}`
+  return config
+})
+raw.interceptors.response.use(
+  (response) => response.data,
+  (error: AxiosError) => {
+    if (error.response?.status === 401) {
+      clearToken()
+      window.location.href = '/login'
+    }
+    return Promise.reject(error)
+  },
+)
+
+export const rawHttp = {
+  request<T = any>(config: { url: string; method: string; params?: Record<string, unknown>; data?: unknown; headers?: Record<string, string> }): Promise<T> {
+    return raw.request({ ...config, params: cleanParams(config.params) }) as unknown as Promise<T>
+  },
+}

@@ -298,6 +298,51 @@ func SetupRoutes(r *gin.Engine) {
 		kb.GET("/cluster.kuboard.cn/v4/cluster-cache/cache-resources", k8sapi.KuboardCacheResources)
 		kb.GET("/cluster.kuboard.cn/v4/cluster-cache/select-cluster", k8sapi.KuboardSelectCluster)
 		kb.GET("/cluster.kuboard.cn/v4/cluster-cache/select-namespace", k8sapi.KuboardSelectNamespace)
+		// kb_* schema 自检 + MCP 变更计划（差异 C004 关闭后的只读面）
+		kb.GET("/config.kuboard.cn/v4/kb-schema/self-check", k8sapi.KuboardKbSelfCheck)
+		kb.GET("/mcp.kuboard.cn/v4/change-plans", k8sapi.KuboardMcpChangePlanList)
+		kb.GET("/mcp.kuboard.cn/v4/change-plans/:planId", k8sapi.KuboardMcpChangePlanGet)
+		// watch/polling 持久化缓存：status / data-count / sync-task-logs（差异 T002）
+		kb.GET("/cluster.kuboard.cn/v4/cluster-cache/cache-status", k8sapi.KuboardCacheStatus)
+		kb.GET("/cluster.kuboard.cn/v4/cluster-cache/cache-data-count", k8sapi.KuboardCacheDataCount)
+		kb.GET("/cluster.kuboard.cn/v4/cluster/:uid/sync-task-logs", k8sapi.KuboardCacheSyncTaskLogs)
+	}
+	kbWrite := api.Group("", middleware.LoginRequired(), middleware.OperationAudit())
+	{
+		kbWrite.POST("/mcp.kuboard.cn/v4/change-plans/:planId/:action",
+			middleware.RequirePermission("system:k8s:manage"), k8sapi.KuboardMcpChangePlanDecide)
+		kbWrite.POST("/cluster.kuboard.cn/v4/cluster/:uid/restart-full-sync",
+			middleware.RequirePermission("system:k8s:manage"), k8sapi.KuboardCacheRestartFullSync)
+	}
+
+	// Kuboard V4 透明代理（差异 C003）：根级路径逐字对齐参照站。
+	// 读操作登录即可；写操作要求 system:k8s:manage 并记操作审计。
+	kproxy := r.Group("/k8s-api", middleware.LoginRequired())
+	{
+		kproxy.GET("/:clusterId/*path", k8sapi.KuboardK8sAPIProxy)
+	}
+	kproxyWrite := r.Group("/k8s-api", middleware.LoginRequired(), middleware.OperationAudit())
+	{
+		write := func(h gin.HandlerFunc) []gin.HandlerFunc {
+			return []gin.HandlerFunc{middleware.RequirePermission("system:k8s:manage"), h}
+		}
+		kproxyWrite.PUT("/:clusterId/*path", write(k8sapi.KuboardK8sAPIProxy)...)
+		kproxyWrite.POST("/:clusterId/*path", write(k8sapi.KuboardK8sAPIProxy)...)
+		kproxyWrite.DELETE("/:clusterId/*path", write(k8sapi.KuboardK8sAPIProxy)...)
+		kproxyWrite.PATCH("/:clusterId/*path", write(k8sapi.KuboardK8sAPIProxy)...)
+	}
+
+	// 容器文件上传/下载：参照站以 Pod exec + tar 搬运，GET/HEAD 只读、POST 写。
+	kupload := r.Group("/k8s-upload", middleware.LoginRequired())
+	{
+		kupload.POST("/:clusterId/api/v1/namespaces/:namespace/pods/:pod/files",
+			middleware.RequirePermission("system:k8s:manage"), middleware.OperationAudit(), k8sapi.KuboardFileUpload)
+		kupload.HEAD("/:clusterId/api/v1/namespaces/:namespace/pods/:pod/files", k8sapi.KuboardFileProbe)
+	}
+	kdownload := r.Group("/k8s-download", middleware.LoginRequired())
+	{
+		kdownload.GET("/:clusterId/api/v1/namespaces/:namespace/pods/:pod/files", k8sapi.KuboardFileDownload)
+		kdownload.HEAD("/:clusterId/api/v1/namespaces/:namespace/pods/:pod/files", k8sapi.KuboardFileProbe)
 	}
 
 	// K8s 域：/api/v1 与底座 /api 并存，底座既有路由行为不变（A 层回归等价）。
