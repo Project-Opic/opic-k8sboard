@@ -1,0 +1,1844 @@
+{
+  "summary": {
+    "treeNodes": 73,
+    "menuMissing": 0,
+    "missingLabels": [],
+    "routes": 53,
+    "routeErrors": 0,
+    "headerChecked": 36,
+    "headerMatched": 36,
+    "headerDiffs": [],
+    "jsErrors": 0
+  },
+  "menuText": "客户管理 审批中心 总览 K8s 管理 Kuboard 视图 首页 Agent 变更审批 集群管理 工作负载 服务与网络 配置与存储 集群资源 定制资源 应用管理 运维与可观测 系统管理 机器管理 首页 Agent 变更审批 集群管理 工作负载 服务与网络 配置与存储 集群资源 定制资源 应用管理 运维与可观测 系统管理 Kubernetes 集群节点与运行时节点名称空间名称空间限制范围资源配额服务账户 节点 名称空间限制范围资源配额服务账户 部署有状态副本集自动伸缩守护进程集任务定时任务容器组 服务与路由服务路由Ingress 类网关网关类网关HTTP 路由TLS 路由TCP 路由UDP 路由gRPC 路由跨命名空间引用授权网络策略 服务路由Ingress 类 网关类网关HTTP 路由TLS 路由TCP 路由UDP 路由gRPC 路由跨命名空间引用授权 配置中心配置字典密文存 储存储类存储卷存储卷声明 配置字典密文 存储类存储卷存储卷声明 集群 RBAC角色角色绑定集群角色集群角色绑定 角色角色绑定集群角色集群角色绑定 定制资源定义 Helm ReleaseRelease 列表市场浏览常用操作调整镜像版本导入 K8S 对象导出 K8S 对象 Release 列表市场浏览 调整镜像版本导入 K8S 对象导出 K8S 对象 资源全景图事件操作审计审计策略 用户与权限用户用户组角色设置系统设置授权文件平台健康诊断配置备份 用户用户组角色 系统设置授权文件平台健康诊断配置备份",
+  "results": [
+    {
+      "path": "/kuboard/home/index",
+      "label": "首页",
+      "snap": {
+        "url": "/kuboard/home/index",
+        "th": [
+          "Key",
+          "Value"
+        ],
+        "buttons": [
+          "管理控制台",
+          "发送"
+        ],
+        "rows": 1,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 首页 首页 选择集群 cic3fs windows-localhost 阿里云-ecs-kubernetes Key Value 暂无数据 AI 智能助理 在线 我是 OPIC AI 助理 可以查待办、客户进展、审批指引——试试下方问题 我有哪些待办？ 我的客户申请进展？ 审批怎么操作？ 流程有哪些节点？ 发送 规则引擎 Default ▲ [SYS9001] 未找到指定的 K8s 集群 数据加"
+      }
+    },
+    {
+      "path": "/kuboard/agent-change-plans",
+      "label": "Agent 变更审批",
+      "snap": {
+        "url": "/kuboard/agent-change-plans",
+        "th": [
+          "Type",
+          "Name",
+          "Creation Timestamp",
+          "Status",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Search",
+          "Reset",
+          "发送"
+        ],
+        "rows": 1,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 Agent 变更审批 Agent 变更审批 Search Reset Type Name Creation Timestamp Status Operation 暂无数据 AI 智能助理 在线 我是 OPIC AI 助理 可以查待办、客户进展、审批指引——试试下方问题 我有哪些待办？ 我的客户申请进展？ 审批怎么操作？ 流程有哪些节点？ 发送 规则引擎 Default ▲"
+      }
+    },
+    {
+      "path": "/kuboard/clusters",
+      "label": "Kubernetes 集群",
+      "snap": {
+        "url": "/kuboard/clusters",
+        "th": [
+          "UID",
+          "Name",
+          "Description",
+          "Version",
+          "Import Type",
+          "Import Status",
+          "Status",
+          "Create Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Import Cluster",
+          "Search",
+          "Reset",
+          "cic3fs · Edit",
+          "windows-localhost · Edit",
+          "阿里云-ecs-kubernetes · Edit",
+          "发送"
+        ],
+        "rows": 3,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 Kubernetes 集群 Kubernetes 集群 Import Cluster Search Reset UID Name Description Version Import Type Import Status Status Create Time Operation 3 cic3fs — — kubeconfig success configured 2026-12-02 02:38"
+      },
+      "headerMatch": true
+    },
+    {
+      "path": "/kuboard/resources/nodes",
+      "label": "节点",
+      "snap": {
+        "url": "/kuboard/resources/nodes",
+        "th": [
+          "Name",
+          "Cluster",
+          "Roles",
+          "Status",
+          "Scheduling",
+          "Version",
+          "Internal IP",
+          "Creation Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Cached",
+          "Multi-scope",
+          "Single scope",
+          "Search",
+          "Reset",
+          "Expand",
+          "Export CSV",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "发送"
+        ],
+        "rows": 3,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 节点 节点 Cached Multi-scope Single scope cic3fs Search Reset Expand Export CSV Name Cluster Roles Status Scheduling Version Internal IP Creation Time Operation cic3fs-m1 cic3fs alb,control-plane,master,"
+      },
+      "headerMatch": true
+    },
+    {
+      "path": "/kuboard/resources/namespaces",
+      "label": "名称空间",
+      "snap": {
+        "url": "/kuboard/resources/namespaces",
+        "th": [
+          "Name",
+          "Cluster",
+          "Status",
+          "Labels",
+          "Creation Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Cached",
+          "Multi-scope",
+          "Single scope",
+          "Search",
+          "Reset",
+          "Expand",
+          "Export CSV",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "发送"
+        ],
+        "rows": 10,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 名称空间 名称空间 Cached Multi-scope Single scope cic3fs Search Reset Expand Export CSV Name Cluster Status Labels Creation Time Operation argocd cic3fs Active argocd 2026-05-21 03:37:51 Details Edit bfe-sys"
+      },
+      "headerMatch": true
+    },
+    {
+      "path": "/kuboard/resources/limitranges",
+      "label": "限制范围",
+      "snap": {
+        "url": "/kuboard/resources/limitranges",
+        "th": [
+          "Name",
+          "Cluster",
+          "Namespace",
+          "Creation Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Cached",
+          "Multi-scope",
+          "Single scope",
+          "Search",
+          "Reset",
+          "Expand",
+          "Export CSV",
+          "发送"
+        ],
+        "rows": 1,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 限制范围 限制范围 Cached Multi-scope Single scope cic3fs Search Reset Expand Export CSV Name Cluster Namespace Creation Time Operation 暂无数据 AI 智能助理 在线 我是 OPIC AI 助理 可以查待办、客户进展、审批指引——试试下方问题 我有哪些待办？ 我的客户申请进展？ "
+      },
+      "headerMatch": true
+    },
+    {
+      "path": "/kuboard/resources/resourcequotas",
+      "label": "资源配额",
+      "snap": {
+        "url": "/kuboard/resources/resourcequotas",
+        "th": [
+          "Name",
+          "Cluster",
+          "Namespace",
+          "Creation Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Cached",
+          "Multi-scope",
+          "Single scope",
+          "Search",
+          "Reset",
+          "Expand",
+          "Export CSV",
+          "发送"
+        ],
+        "rows": 1,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 资源配额 资源配额 Cached Multi-scope Single scope cic3fs Search Reset Expand Export CSV Name Cluster Namespace Creation Time Operation 暂无数据 AI 智能助理 在线 我是 OPIC AI 助理 可以查待办、客户进展、审批指引——试试下方问题 我有哪些待办？ 我的客户申请进展？ "
+      },
+      "headerMatch": true
+    },
+    {
+      "path": "/kuboard/resources/serviceaccounts",
+      "label": "服务账户",
+      "snap": {
+        "url": "/kuboard/resources/serviceaccounts",
+        "th": [
+          "Name",
+          "Cluster",
+          "Namespace",
+          "Secrets",
+          "Image Pull Secrets",
+          "Automount Token",
+          "Creation Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Cached",
+          "Multi-scope",
+          "Single scope",
+          "Search",
+          "Reset",
+          "Expand",
+          "Export CSV",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "发送"
+        ],
+        "rows": 10,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 服务账户 服务账户 Cached Multi-scope Single scope cic3fs Search Reset Expand Export CSV Name Cluster Namespace Secrets Image Pull Secrets Automount Token Creation Time Operation argocd-application-controller"
+      },
+      "headerMatch": true
+    },
+    {
+      "path": "/kuboard/resources/deployments",
+      "label": "部署",
+      "snap": {
+        "url": "/kuboard/resources/deployments",
+        "th": [
+          "Name",
+          "Cluster",
+          "Namespace",
+          "Ready",
+          "Strategy",
+          "Creation Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Cached",
+          "Multi-scope",
+          "Single scope",
+          "Search",
+          "Reset",
+          "Expand",
+          "Export CSV",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "发送"
+        ],
+        "rows": 10,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 部署 部署 Cached Multi-scope Single scope cic3fs Search Reset Expand Export CSV Name Cluster Namespace Ready Strategy Creation Time Operation argocd-applicationset-controller cic3fs argocd 1/1 RollingUpd"
+      },
+      "headerMatch": true
+    },
+    {
+      "path": "/kuboard/resources/statefulsets",
+      "label": "有状态副本集",
+      "snap": {
+        "url": "/kuboard/resources/statefulsets",
+        "th": [
+          "Name",
+          "Cluster",
+          "Namespace",
+          "Ready",
+          "Strategy",
+          "Creation Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Cached",
+          "Multi-scope",
+          "Single scope",
+          "Search",
+          "Reset",
+          "Expand",
+          "Export CSV",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "发送"
+        ],
+        "rows": 10,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 有状态副本集 有状态副本集 Cached Multi-scope Single scope cic3fs Search Reset Expand Export CSV Name Cluster Namespace Ready Strategy Creation Time Operation argocd-application-controller cic3fs argocd 1/1 — 202"
+      },
+      "headerMatch": true
+    },
+    {
+      "path": "/kuboard/resources/horizontalpodautoscalers",
+      "label": "自动伸缩",
+      "snap": {
+        "url": "/kuboard/resources/horizontalpodautoscalers",
+        "th": [
+          "Name",
+          "Cluster",
+          "Namespace",
+          "Reference",
+          "Replicas",
+          "Creation Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Cached",
+          "Multi-scope",
+          "Single scope",
+          "Search",
+          "Reset",
+          "Expand",
+          "Export CSV",
+          "Details",
+          "Edit",
+          "发送"
+        ],
+        "rows": 1,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 自动伸缩 自动伸缩 Cached Multi-scope Single scope cic3fs Search Reset Expand Export CSV Name Cluster Namespace Reference Replicas Creation Time Operation ongrid-edge-telemetry-gateway cic3fs ongrid-system De"
+      },
+      "headerMatch": true
+    },
+    {
+      "path": "/kuboard/resources/daemonsets",
+      "label": "守护进程集",
+      "snap": {
+        "url": "/kuboard/resources/daemonsets",
+        "th": [
+          "Name",
+          "Cluster",
+          "Namespace",
+          "Ready",
+          "Strategy",
+          "Creation Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Cached",
+          "Multi-scope",
+          "Single scope",
+          "Search",
+          "Reset",
+          "Expand",
+          "Export CSV",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "发送"
+        ],
+        "rows": 10,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 守护进程集 守护进程集 Cached Multi-scope Single scope cic3fs Search Reset Expand Export CSV Name Cluster Namespace Ready Strategy Creation Time Operation fuse-3fs-nvme cic3fs cic-3fs 3/3 — 2026-11-24 05:26:35 "
+      },
+      "headerMatch": true
+    },
+    {
+      "path": "/kuboard/resources/jobs",
+      "label": "任务",
+      "snap": {
+        "url": "/kuboard/resources/jobs",
+        "th": [
+          "Name",
+          "Cluster",
+          "Namespace",
+          "Completions",
+          "Duration",
+          "Creation Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Cached",
+          "Multi-scope",
+          "Single scope",
+          "Search",
+          "Reset",
+          "Expand",
+          "Export CSV",
+          "发送"
+        ],
+        "rows": 1,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 任务 任务 Cached Multi-scope Single scope cic3fs Search Reset Expand Export CSV Name Cluster Namespace Completions Duration Creation Time Operation 暂无数据 AI 智能助理 在线 我是 OPIC AI 助理 可以查待办、客户进展、审批指引——试试下方问题 我"
+      },
+      "headerMatch": true
+    },
+    {
+      "path": "/kuboard/resources/cronjobs",
+      "label": "定时任务",
+      "snap": {
+        "url": "/kuboard/resources/cronjobs",
+        "th": [
+          "Name",
+          "Cluster",
+          "Namespace",
+          "Schedule",
+          "Active Jobs",
+          "Last Schedule",
+          "Creation Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Cached",
+          "Multi-scope",
+          "Single scope",
+          "Search",
+          "Reset",
+          "Expand",
+          "Export CSV",
+          "发送"
+        ],
+        "rows": 1,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 定时任务 定时任务 Cached Multi-scope Single scope cic3fs Search Reset Expand Export CSV Name Cluster Namespace Schedule Active Jobs Last Schedule Creation Time Operation 暂无数据 AI 智能助理 在线 我是 OPIC AI 助理 可以查待办、客"
+      },
+      "headerMatch": true
+    },
+    {
+      "path": "/kuboard/resources/pods",
+      "label": "容器组",
+      "snap": {
+        "url": "/kuboard/resources/pods",
+        "th": [
+          "Name",
+          "Cluster",
+          "Namespace",
+          "Ready",
+          "Phase",
+          "Restarts",
+          "Creation Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Cached",
+          "Multi-scope",
+          "Single scope",
+          "Search",
+          "Reset",
+          "Expand",
+          "Export CSV",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "发送"
+        ],
+        "rows": 10,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 容器组 容器组 Cached Multi-scope Single scope cic3fs Search Reset Expand Export CSV Name Cluster Namespace Ready Phase Restarts Creation Time Operation argocd-application-controller-0 cic3fs argocd — Runni"
+      },
+      "headerMatch": true
+    },
+    {
+      "path": "/kuboard/resources/services",
+      "label": "服务",
+      "snap": {
+        "url": "/kuboard/resources/services",
+        "th": [
+          "Name",
+          "Cluster",
+          "Namespace",
+          "Type",
+          "Cluster IP",
+          "Ports",
+          "Creation Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Cached",
+          "Multi-scope",
+          "Single scope",
+          "Search",
+          "Reset",
+          "Expand",
+          "Export CSV",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "发送"
+        ],
+        "rows": 10,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 服务 服务 Cached Multi-scope Single scope cic3fs Search Reset Expand Export CSV Name Cluster Namespace Type Cluster IP Ports Creation Time Operation argocd-applicationset-controller cic3fs argocd — Clust"
+      },
+      "headerMatch": true
+    },
+    {
+      "path": "/kuboard/resources/ingresses",
+      "label": "路由",
+      "snap": {
+        "url": "/kuboard/resources/ingresses",
+        "th": [
+          "Name",
+          "Cluster",
+          "Namespace",
+          "Ingress Address",
+          "Paths → Backend",
+          "Creation Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Cached",
+          "Multi-scope",
+          "Single scope",
+          "Search",
+          "Reset",
+          "Expand",
+          "Export CSV",
+          "Details",
+          "Edit",
+          "发送"
+        ],
+        "rows": 1,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 路由 路由 Cached Multi-scope Single scope cic3fs Search Reset Expand Export CSV Name Cluster Namespace Ingress Address Paths → Backend Creation Time Operation argocd-server cic3fs argocd — / → argocd-ser"
+      },
+      "headerMatch": true
+    },
+    {
+      "path": "/kuboard/resources/ingressclasses",
+      "label": "Ingress 类",
+      "snap": {
+        "url": "/kuboard/resources/ingressclasses",
+        "th": [
+          "Name",
+          "Cluster",
+          "Default Class",
+          "Controller",
+          "Creation Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Cached",
+          "Multi-scope",
+          "Single scope",
+          "Search",
+          "Reset",
+          "Expand",
+          "Export CSV",
+          "发送"
+        ],
+        "rows": 1,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 Ingress 类 Ingress 类 Cached Multi-scope Single scope cic3fs Search Reset Expand Export CSV Name Cluster Default Class Controller Creation Time Operation 暂无数据 AI 智能助理 在线 我是 OPIC AI 助理 可以查待办、客户进展、审批指引——"
+      },
+      "headerMatch": true
+    },
+    {
+      "path": "/kuboard/resources/gatewayclasses",
+      "label": "网关类",
+      "snap": {
+        "url": "/kuboard/resources/gatewayclasses",
+        "th": [
+          "Name",
+          "Cluster",
+          "Controller",
+          "Description",
+          "Creation Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Cached",
+          "Multi-scope",
+          "Single scope",
+          "Search",
+          "Reset",
+          "Expand",
+          "Export CSV",
+          "发送"
+        ],
+        "rows": 1,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 网关类 网关类 Cached Multi-scope Single scope cic3fs Search Reset Expand Export CSV Name Cluster Controller Description Creation Time Operation 暂无数据 AI 智能助理 在线 我是 OPIC AI 助理 可以查待办、客户进展、审批指引——试试下方问题 我有哪些待办？"
+      },
+      "headerMatch": true
+    },
+    {
+      "path": "/kuboard/resources/gateways",
+      "label": "网关",
+      "snap": {
+        "url": "/kuboard/resources/gateways",
+        "th": [
+          "Name",
+          "Cluster",
+          "Namespace",
+          "Gateway Class",
+          "Listeners",
+          "Addresses",
+          "Creation Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Cached",
+          "Multi-scope",
+          "Single scope",
+          "Search",
+          "Reset",
+          "Expand",
+          "Export CSV",
+          "发送"
+        ],
+        "rows": 1,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 网关 网关 Cached Multi-scope Single scope cic3fs Search Reset Expand Export CSV Name Cluster Namespace Gateway Class Listeners Addresses Creation Time Operation 暂无数据 AI 智能助理 在线 我是 OPIC AI 助理 可以查待办、客户进展、审"
+      },
+      "headerMatch": true
+    },
+    {
+      "path": "/kuboard/resources/httproutes",
+      "label": "HTTP 路由",
+      "snap": {
+        "url": "/kuboard/resources/httproutes",
+        "th": [
+          "Name",
+          "Cluster",
+          "Namespace",
+          "Hostnames",
+          "Parent Refs",
+          "Rules",
+          "Creation Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Cached",
+          "Multi-scope",
+          "Single scope",
+          "Search",
+          "Reset",
+          "Expand",
+          "Export CSV",
+          "发送"
+        ],
+        "rows": 1,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 HTTP 路由 HTTP 路由 Cached Multi-scope Single scope cic3fs Search Reset Expand Export CSV Name Cluster Namespace Hostnames Parent Refs Rules Creation Time Operation 暂无数据 AI 智能助理 在线 我是 OPIC AI 助理 可以查待办、客户"
+      },
+      "headerMatch": true
+    },
+    {
+      "path": "/kuboard/resources/tlsroutes",
+      "label": "TLS 路由",
+      "snap": {
+        "url": "/kuboard/resources/tlsroutes",
+        "th": [
+          "Name",
+          "Cluster",
+          "Namespace",
+          "Hostnames",
+          "Parent Refs",
+          "Rules",
+          "Creation Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Cached",
+          "Multi-scope",
+          "Single scope",
+          "Search",
+          "Reset",
+          "Expand",
+          "Export CSV",
+          "发送"
+        ],
+        "rows": 1,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 TLS 路由 TLS 路由 Cached Multi-scope Single scope cic3fs Search Reset Expand Export CSV Name Cluster Namespace Hostnames Parent Refs Rules Creation Time Operation 暂无数据 AI 智能助理 在线 我是 OPIC AI 助理 可以查待办、客户进展"
+      },
+      "headerMatch": true
+    },
+    {
+      "path": "/kuboard/resources/tcproutes",
+      "label": "TCP 路由",
+      "snap": {
+        "url": "/kuboard/resources/tcproutes",
+        "th": [
+          "Name",
+          "Cluster",
+          "Namespace",
+          "Parent Refs",
+          "Rules",
+          "Creation Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Cached",
+          "Multi-scope",
+          "Single scope",
+          "Search",
+          "Reset",
+          "Expand",
+          "Export CSV",
+          "发送"
+        ],
+        "rows": 1,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 TCP 路由 TCP 路由 Cached Multi-scope Single scope cic3fs Search Reset Expand Export CSV Name Cluster Namespace Parent Refs Rules Creation Time Operation 暂无数据 AI 智能助理 在线 我是 OPIC AI 助理 可以查待办、客户进展、审批指引——试试下"
+      },
+      "headerMatch": true
+    },
+    {
+      "path": "/kuboard/resources/udproutes",
+      "label": "UDP 路由",
+      "snap": {
+        "url": "/kuboard/resources/udproutes",
+        "th": [
+          "Name",
+          "Cluster",
+          "Namespace",
+          "Parent Refs",
+          "Rules",
+          "Creation Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Cached",
+          "Multi-scope",
+          "Single scope",
+          "Search",
+          "Reset",
+          "Expand",
+          "Export CSV",
+          "发送"
+        ],
+        "rows": 1,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 UDP 路由 UDP 路由 Cached Multi-scope Single scope cic3fs Search Reset Expand Export CSV Name Cluster Namespace Parent Refs Rules Creation Time Operation 暂无数据 AI 智能助理 在线 我是 OPIC AI 助理 可以查待办、客户进展、审批指引——试试下"
+      },
+      "headerMatch": true
+    },
+    {
+      "path": "/kuboard/resources/grpcroutes",
+      "label": "gRPC 路由",
+      "snap": {
+        "url": "/kuboard/resources/grpcroutes",
+        "th": [
+          "Name",
+          "Cluster",
+          "Namespace",
+          "Hostnames",
+          "Parent Refs",
+          "Rules",
+          "Creation Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Cached",
+          "Multi-scope",
+          "Single scope",
+          "Search",
+          "Reset",
+          "Expand",
+          "Export CSV",
+          "发送"
+        ],
+        "rows": 1,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 gRPC 路由 gRPC 路由 Cached Multi-scope Single scope cic3fs Search Reset Expand Export CSV Name Cluster Namespace Hostnames Parent Refs Rules Creation Time Operation 暂无数据 AI 智能助理 在线 我是 OPIC AI 助理 可以查待办、客户"
+      },
+      "headerMatch": true
+    },
+    {
+      "path": "/kuboard/resources/referencegrants",
+      "label": "跨命名空间引用授权",
+      "snap": {
+        "url": "/kuboard/resources/referencegrants",
+        "th": [
+          "Name",
+          "Cluster",
+          "Namespace",
+          "From",
+          "To",
+          "Creation Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Cached",
+          "Multi-scope",
+          "Single scope",
+          "Search",
+          "Reset",
+          "Expand",
+          "Export CSV",
+          "发送"
+        ],
+        "rows": 1,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 跨命名空间引用授权 跨命名空间引用授权 Cached Multi-scope Single scope cic3fs Search Reset Expand Export CSV Name Cluster Namespace From To Creation Time Operation 暂无数据 AI 智能助理 在线 我是 OPIC AI 助理 可以查待办、客户进展、审批指引——试试下方问题 "
+      },
+      "headerMatch": true
+    },
+    {
+      "path": "/kuboard/resources/networkpolicies",
+      "label": "网络策略",
+      "snap": {
+        "url": "/kuboard/resources/networkpolicies",
+        "th": [
+          "Name",
+          "Cluster",
+          "Namespace",
+          "Policy Types",
+          "Pod Selector",
+          "Ingress Rules",
+          "Egress Rules",
+          "Creation Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Cached",
+          "Multi-scope",
+          "Single scope",
+          "Search",
+          "Reset",
+          "Expand",
+          "Export CSV",
+          "发送"
+        ],
+        "rows": 1,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 网络策略 网络策略 Cached Multi-scope Single scope cic3fs Search Reset Expand Export CSV Name Cluster Namespace Policy Types Pod Selector Ingress Rules Egress Rules Creation Time Operation 暂无数据 AI 智能助理 在线 我是 "
+      },
+      "headerMatch": true
+    },
+    {
+      "path": "/kuboard/resources/configmaps",
+      "label": "配置字典",
+      "snap": {
+        "url": "/kuboard/resources/configmaps",
+        "th": [
+          "Name",
+          "Cluster",
+          "Namespace",
+          "Immutable",
+          "Data Entries",
+          "Binary",
+          "Size",
+          "Creation Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Cached",
+          "Multi-scope",
+          "Single scope",
+          "Search",
+          "Reset",
+          "Expand",
+          "Export CSV",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "发送"
+        ],
+        "rows": 10,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 配置字典 配置字典 Cached Multi-scope Single scope cic3fs Search Reset Expand Export CSV Name Cluster Namespace Immutable Data Entries Binary Size Creation Time Operation argocd-cm cic3fs argocd 18 / 0 18 / 0"
+      },
+      "headerMatch": true
+    },
+    {
+      "path": "/kuboard/resources/secrets",
+      "label": "密文",
+      "snap": {
+        "url": "/kuboard/resources/secrets",
+        "th": [
+          "Name",
+          "Cluster",
+          "Namespace",
+          "Type",
+          "Immutable",
+          "Data Entries",
+          "Creation Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Cached",
+          "Multi-scope",
+          "Single scope",
+          "Search",
+          "Reset",
+          "Expand",
+          "Export CSV",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "发送"
+        ],
+        "rows": 10,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 密文 密文 Cached Multi-scope Single scope cic3fs Search Reset Expand Export CSV Name Cluster Namespace Type Immutable Data Entries Creation Time Operation argocd-initial-admin-secret cic3fs argocd — Opaq"
+      },
+      "headerMatch": true
+    },
+    {
+      "path": "/kuboard/resources/storageclasses",
+      "label": "存储类",
+      "snap": {
+        "url": "/kuboard/resources/storageclasses",
+        "th": [
+          "Name",
+          "Cluster",
+          "Default Storage Class",
+          "Provisioner",
+          "Reclaim Policy",
+          "Creation Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Cached",
+          "Multi-scope",
+          "Single scope",
+          "Search",
+          "Reset",
+          "Expand",
+          "Export CSV",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "发送"
+        ],
+        "rows": 8,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 存储类 存储类 Cached Multi-scope Single scope cic3fs Search Reset Expand Export CSV Name Cluster Default Storage Class Provisioner Reclaim Policy Creation Time Operation ht-dynamic-test cic3fs - - - 2026-0"
+      },
+      "headerMatch": true
+    },
+    {
+      "path": "/kuboard/resources/persistentvolumes",
+      "label": "存储卷",
+      "snap": {
+        "url": "/kuboard/resources/persistentvolumes",
+        "th": [
+          "Name",
+          "Cluster",
+          "Phase",
+          "Capacity",
+          "Storage Class",
+          "Bound to PVC",
+          "Creation Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Cached",
+          "Multi-scope",
+          "Single scope",
+          "Search",
+          "Reset",
+          "Expand",
+          "Export CSV",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "发送"
+        ],
+        "rows": 10,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 存储卷 存储卷 Cached Multi-scope Single scope cic3fs Search Reset Expand Export CSV Name Cluster Phase Capacity Storage Class Bound to PVC Creation Time Operation ht-pv cic3fs Bound 1Gi / ht-storageclass 1"
+      },
+      "headerMatch": true
+    },
+    {
+      "path": "/kuboard/resources/persistentvolumeclaims",
+      "label": "存储卷声明",
+      "snap": {
+        "url": "/kuboard/resources/persistentvolumeclaims",
+        "th": [
+          "Name",
+          "Cluster",
+          "Namespace",
+          "Phase",
+          "Storage Class",
+          "Capacity",
+          "Creation Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Cached",
+          "Multi-scope",
+          "Single scope",
+          "Search",
+          "Reset",
+          "Expand",
+          "Export CSV",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "发送"
+        ],
+        "rows": 10,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 存储卷声明 存储卷声明 Cached Multi-scope Single scope cic3fs Search Reset Expand Export CSV Name Cluster Namespace Phase Storage Class Capacity Creation Time Operation ht-test-pvc cic3fs cic Bound / ht-sub-sto"
+      },
+      "headerMatch": true
+    },
+    {
+      "path": "/kuboard/resources/roles",
+      "label": "角色",
+      "snap": {
+        "url": "/kuboard/resources/roles",
+        "th": [
+          "Name",
+          "Cluster",
+          "Namespace",
+          "Rules",
+          "Resource Scope",
+          "Creation Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Cached",
+          "Multi-scope",
+          "Single scope",
+          "Search",
+          "Reset",
+          "Expand",
+          "Export CSV",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "发送"
+        ],
+        "rows": 10,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 角色 角色 Cached Multi-scope Single scope cic3fs Search Reset Expand Export CSV Name Cluster Namespace Rules Resource Scope Creation Time Operation argocd-application-controller cic3fs argocd 4 namespace"
+      },
+      "headerMatch": true
+    },
+    {
+      "path": "/kuboard/resources/rolebindings",
+      "label": "角色绑定",
+      "snap": {
+        "url": "/kuboard/resources/rolebindings",
+        "th": [
+          "Name",
+          "Cluster",
+          "Namespace",
+          "Bound Role",
+          "Subjects",
+          "Creation Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Cached",
+          "Multi-scope",
+          "Single scope",
+          "Search",
+          "Reset",
+          "Expand",
+          "Export CSV",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "发送"
+        ],
+        "rows": 10,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 角色绑定 角色绑定 Cached Multi-scope Single scope cic3fs Search Reset Expand Export CSV Name Cluster Namespace Bound Role Subjects Creation Time Operation argocd-application-controller cic3fs argocd argocd-a"
+      },
+      "headerMatch": true
+    },
+    {
+      "path": "/kuboard/resources/clusterroles",
+      "label": "集群角色",
+      "snap": {
+        "url": "/kuboard/resources/clusterroles",
+        "th": [
+          "Name",
+          "Cluster",
+          "Rules",
+          "Resource Scope",
+          "Creation Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Cached",
+          "Multi-scope",
+          "Single scope",
+          "Search",
+          "Reset",
+          "Expand",
+          "Export CSV",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "发送"
+        ],
+        "rows": 10,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 集群角色 集群角色 Cached Multi-scope Single scope cic3fs Search Reset Expand Export CSV Name Cluster Rules Resource Scope Creation Time Operation admin cic3fs 30 cluster 2026-05-20 07:03:50 Details Edit argo"
+      },
+      "headerMatch": true
+    },
+    {
+      "path": "/kuboard/resources/clusterrolebindings",
+      "label": "集群角色绑定",
+      "snap": {
+        "url": "/kuboard/resources/clusterrolebindings",
+        "th": [
+          "Name",
+          "Cluster",
+          "Bound Role",
+          "Subjects",
+          "Creation Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Cached",
+          "Multi-scope",
+          "Single scope",
+          "Search",
+          "Reset",
+          "Expand",
+          "Export CSV",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "发送"
+        ],
+        "rows": 10,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 集群角色绑定 集群角色绑定 Cached Multi-scope Single scope cic3fs Search Reset Expand Export CSV Name Cluster Bound Role Subjects Creation Time Operation admin-user cic3fs cluster-admin admin-user 2026-05-21 00:2"
+      },
+      "headerMatch": true
+    },
+    {
+      "path": "/kuboard/resources/customresourcedefinitions",
+      "label": "定制资源定义",
+      "snap": {
+        "url": "/kuboard/resources/customresourcedefinitions",
+        "th": [
+          "Name",
+          "Cluster",
+          "API Group",
+          "Kind",
+          "Scope",
+          "Creation Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Cached",
+          "Multi-scope",
+          "Single scope",
+          "Search",
+          "Reset",
+          "Expand",
+          "Export CSV",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "发送"
+        ],
+        "rows": 10,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 定制资源定义 定制资源定义 Cached Multi-scope Single scope cic3fs Search Reset Expand Export CSV Name Cluster API Group Kind Scope Creation Time Operation alertmanagerconfigs.monitoring.coreos.com cic3fs alertman"
+      },
+      "headerMatch": true
+    },
+    {
+      "path": "/kuboard/helm/releases/list",
+      "label": "Release 列表",
+      "snap": {
+        "url": "/kuboard/helm/releases/list",
+        "th": [
+          "Name",
+          "Namespace",
+          "Revision",
+          "Status",
+          "Chart",
+          "Chart Version",
+          "App Version",
+          "Updated",
+          "Actions"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Search",
+          "Reset",
+          "发送"
+        ],
+        "rows": 1,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 Release 列表 Release 列表 选择集群 cic3fs windows-localhost 阿里云-ecs-kubernetes Search Reset Name Namespace Revision Status Chart Chart Version App Version Updated Actions 暂无数据 AI 智能助理 在线 我是 OPIC AI 助理 可以查待办、"
+      }
+    },
+    {
+      "path": "/kuboard/helm/marketplace/list",
+      "label": "市场浏览",
+      "snap": {
+        "url": "/kuboard/helm/marketplace/list",
+        "th": [
+          "Name",
+          "Namespace",
+          "Revision",
+          "Status",
+          "Chart",
+          "Chart Version",
+          "App Version",
+          "Updated",
+          "Actions"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Search",
+          "Reset",
+          "发送"
+        ],
+        "rows": 1,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 市场浏览 市场浏览 选择集群 cic3fs windows-localhost 阿里云-ecs-kubernetes Search Reset Name Namespace Revision Status Chart Chart Version App Version Updated Actions 暂无数据 AI 智能助理 在线 我是 OPIC AI 助理 可以查待办、客户进展、审批指引——试"
+      }
+    },
+    {
+      "path": "/kuboard/cluster/modify-version",
+      "label": "调整镜像版本",
+      "snap": {
+        "url": "/kuboard/cluster/modify-version",
+        "th": [
+          "Type",
+          "Name",
+          "Creation Timestamp",
+          "Replicas",
+          "Image Tag"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Search",
+          "Reset",
+          "发送"
+        ],
+        "rows": 10,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 调整镜像版本 调整镜像版本 选择集群 cic3fs windows-localhost 阿里云-ecs-kubernetes Search Reset Type Name Creation Timestamp Replicas Image Tag argocd-applicationset-controller 2026-05-21 03:38:11 1/1 v3.2.5 argocd-dex-"
+      }
+    },
+    {
+      "path": "/kuboard/cluster/import",
+      "label": "导入 K8S 对象",
+      "snap": {
+        "url": "/kuboard/cluster/import",
+        "th": [],
+        "buttons": [
+          "管理控制台",
+          "Import",
+          "发送"
+        ],
+        "rows": 0,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 导入 K8S 对象 导入 K8S 对象 Import 选择集群 cic3fs windows-localhost 阿里云-ecs-kubernetes AI 智能助理 在线 我是 OPIC AI 助理 可以查待办、客户进展、审批指引——试试下方问题 我有哪些待办？ 我的客户申请进展？ 审批怎么操作？ 流程有哪些节点？ 发送 规则引擎 Default ▲"
+      }
+    },
+    {
+      "path": "/kuboard/cluster/export",
+      "label": "导出 K8S 对象",
+      "snap": {
+        "url": "/kuboard/cluster/export",
+        "th": [],
+        "buttons": [
+          "管理控制台",
+          "Export",
+          "发送"
+        ],
+        "rows": 0,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 导出 K8S 对象 导出 K8S 对象 Export 选择集群 cic3fs windows-localhost 阿里云-ecs-kubernetes AI 智能助理 在线 我是 OPIC AI 助理 可以查待办、客户进展、审批指引——试试下方问题 我有哪些待办？ 我的客户申请进展？ 审批怎么操作？ 流程有哪些节点？ 发送 规则引擎 Default ▲"
+      }
+    },
+    {
+      "path": "/kuboard/k8s/resource-map",
+      "label": "资源全景图",
+      "snap": {
+        "url": "/kuboard/k8s/resource-map",
+        "th": [
+          "Key",
+          "Value"
+        ],
+        "buttons": [
+          "管理控制台",
+          "发送"
+        ],
+        "rows": 1,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 资源全景图 资源全景图 选择集群 cic3fs windows-localhost 阿里云-ecs-kubernetes Key Value 暂无数据 AI 智能助理 在线 我是 OPIC AI 助理 可以查待办、客户进展、审批指引——试试下方问题 我有哪些待办？ 我的客户申请进展？ 审批怎么操作？ 流程有哪些节点？ 发送 规则引擎 Default ▲ [SYS9001] 未找到指定的 K8s "
+      }
+    },
+    {
+      "path": "/kuboard/resources/events",
+      "label": "事件",
+      "snap": {
+        "url": "/kuboard/resources/events",
+        "th": [
+          "Name",
+          "Cluster",
+          "Namespace",
+          "Type",
+          "Target Object",
+          "Reason",
+          "Count",
+          "Creation Time",
+          "Is Alive",
+          "Dead Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Cached",
+          "Multi-scope",
+          "Single scope",
+          "Search",
+          "Reset",
+          "Expand",
+          "Export CSV",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "Details",
+          "Edit",
+          "发送"
+        ],
+        "rows": 10,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 事件 事件 Cached Multi-scope Single scope cic3fs Search Reset Expand Export CSV Name Cluster Namespace Type Target Object Reason Count Creation Time Is Alive Dead Time Operation cube-node-6cgmn.18ea05f77"
+      },
+      "headerMatch": true
+    },
+    {
+      "path": "/kuboard/audit/event",
+      "label": "操作审计",
+      "snap": {
+        "url": "/kuboard/audit/event",
+        "th": [
+          "Client",
+          "Request Id",
+          "Operator",
+          "Operation Target",
+          "Action",
+          "Request Time",
+          "Cluster",
+          "Namespace",
+          "Status",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Search",
+          "Reset",
+          "发送"
+        ],
+        "rows": 1,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 操作审计 操作审计 选择集群 cic3fs windows-localhost 阿里云-ecs-kubernetes Search Reset Client Request Id Operator Operation Target Action Request Time Cluster Namespace Status Operation 暂无数据 AI 智能助理 在线 我是 OPIC AI 助"
+      }
+    },
+    {
+      "path": "/kuboard/audit/policy",
+      "label": "审计策略",
+      "snap": {
+        "url": "/kuboard/audit/policy",
+        "th": [
+          "Name",
+          "Cluster",
+          "Namespace",
+          "Scope",
+          "Resource Types",
+          "Status",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Search",
+          "Reset",
+          "发送"
+        ],
+        "rows": 1,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 审计策略 审计策略 选择集群 cic3fs windows-localhost 阿里云-ecs-kubernetes Search Reset Name Cluster Namespace Scope Resource Types Status Operation 暂无数据 AI 智能助理 在线 我是 OPIC AI 助理 可以查待办、客户进展、审批指引——试试下方问题 我有哪些待办？ 我的客户"
+      }
+    },
+    {
+      "path": "/kuboard/auth/users",
+      "label": "用户",
+      "snap": {
+        "url": "/kuboard/auth/users",
+        "th": [
+          "Source",
+          "UID",
+          "Username",
+          "Full Name",
+          "Email",
+          "User Status",
+          "MFA",
+          "Create Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Search",
+          "Reset",
+          "View Details",
+          "View Details",
+          "View Details",
+          "View Details",
+          "发送"
+        ],
+        "rows": 4,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 用户 用户 Search Reset Source UID Username Full Name Email User Status MFA Create Time Operation local 1 admin 管理员 — enabled — 2026-12-07 01:12:44 View Details local 2 sales 王业务 — enabled — 2026-12-07 01"
+      }
+    },
+    {
+      "path": "/kuboard/auth/groups",
+      "label": "用户组",
+      "snap": {
+        "url": "/kuboard/auth/groups",
+        "th": [
+          "UID",
+          "Name",
+          "Description",
+          "Status",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Search",
+          "Reset",
+          "View Details",
+          "View Details",
+          "View Details",
+          "View Details",
+          "发送"
+        ],
+        "rows": 4,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 用户组 用户组 Search Reset UID Name Description Status Operation 1 系统管理员 系统内置超级管理员 enabled View Details 2 业务人员 客户申请提交人 enabled View Details 3 客户经理 客户审批第一节点 enabled View Details 4 部门总经理 客户审批第二节点 enabled Vie"
+      }
+    },
+    {
+      "path": "/kuboard/auth/roles",
+      "label": "角色",
+      "snap": {
+        "url": "/kuboard/auth/roles",
+        "th": [
+          "UID",
+          "Name",
+          "Description",
+          "Scope Type",
+          "Rules",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Search",
+          "Reset",
+          "View Details",
+          "View Details",
+          "View Details",
+          "View Details",
+          "发送"
+        ],
+        "rows": 4,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 角色 角色 Search Reset UID Name Description Scope Type Rules Operation 1 系统管理员 系统内置超级管理员 admin 0 View Details 2 业务人员 客户申请提交人 SALES 3 View Details 3 客户经理 客户审批第一节点 CUSTOMER_MANAGER 2 View Details 4 部门总经理 客"
+      }
+    },
+    {
+      "path": "/kuboard/config/systemconfigs",
+      "label": "系统设置",
+      "snap": {
+        "url": "/kuboard/config/systemconfigs",
+        "th": [
+          "Key",
+          "Value"
+        ],
+        "buttons": [
+          "管理控制台",
+          "发送"
+        ],
+        "rows": 9,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 系统设置 系统设置 Key Value db_tables [{\"row_est\":71651,\"table_name\":\"monitor_job_run\"},{\"row_est\":30569,\"table_name\":\"monitor_metric\"},{\"row_est\":1505,\"table_name\":\"monitor_metric\"},{\"row_est\":808,\"table_na"
+      }
+    },
+    {
+      "path": "/kuboard/config/license",
+      "label": "授权文件",
+      "snap": {
+        "url": "/kuboard/config/license",
+        "th": [
+          "UID",
+          "License File Name",
+          "Kuboard Access Endpoint",
+          "Issue Date",
+          "Valid Until",
+          "Status",
+          "Import Time",
+          "Operation"
+        ],
+        "buttons": [
+          "管理控制台",
+          "Import License",
+          "发送"
+        ],
+        "rows": 1,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 授权文件 授权文件 Import License UID License File Name Kuboard Access Endpoint Issue Date Valid Until Status Import Time Operation 暂无数据 AI 智能助理 在线 我是 OPIC AI 助理 可以查待办、客户进展、审批指引——试试下方问题 我有哪些待办？ 我的客户申请进展？ 审批怎么"
+      }
+    },
+    {
+      "path": "/kuboard/config/health",
+      "label": "平台健康诊断",
+      "snap": {
+        "url": "/kuboard/config/health",
+        "th": [
+          "Key",
+          "Value"
+        ],
+        "buttons": [
+          "管理控制台",
+          "发送"
+        ],
+        "rows": 9,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 平台健康诊断 平台健康诊断 Key Value db_tables [{\"row_est\":71651,\"table_name\":\"monitor_job_run\"},{\"row_est\":30569,\"table_name\":\"monitor_metric\"},{\"row_est\":1505,\"table_name\":\"monitor_metric\"},{\"row_est\":817,\"tabl"
+      }
+    },
+    {
+      "path": "/kuboard/config/backup",
+      "label": "配置备份",
+      "snap": {
+        "url": "/kuboard/config/backup",
+        "th": [
+          "Value"
+        ],
+        "buttons": [
+          "管理控制台",
+          "发送"
+        ],
+        "rows": 1,
+        "text": "OPIC 工作台 客户管理 审批中心 总览 K8s 管理 Kuboard 视图 机器管理 用户工作台 管理控制台 管理员 配置备份 配置备份 Value 暂无数据 AI 智能助理 在线 我是 OPIC AI 助理 可以查待办、客户进展、审批指引——试试下方问题 我有哪些待办？ 我的客户申请进展？ 审批怎么操作？ 流程有哪些节点？ 发送 规则引擎 Default ▲"
+      }
+    }
+  ],
+  "errors": []
+}
