@@ -1,7 +1,7 @@
 # 验收账（第三本账）：Kuboard V4 全量菜单 / UI / 功能对标补全
 
-验收时间：2026-12-07 12:40 CST。参照：`kuboard:v4@sha256:44b8a942…`（HA-INFRA 141:8000）。
-目标：`https://k8sboard.opic-dev.ccoe.tech`（HA-INFRA 141 独立栈，后端 `opic-k8sboard:9ab7639-kb4` / 前端 `opic-k8sboard-frontend:7837168-kb3`）。
+验收时间：2026-12-07 12:40 CST（首轮/第二轮）、2026-12-07 15:25 CST（第三轮缺口关闭）。参照：`kuboard:v4@sha256:44b8a942…`（HA-INFRA 141:8000）。
+目标：`https://k8sboard.opic-dev.ccoe.tech`（HA-INFRA 141 独立栈，现网后端/前端 `opic-k8sboard[-frontend]:bad0609-kb6`）。
 
 ## 构建
 
@@ -73,7 +73,15 @@
 - [x] 三节点 Traefik `Host(k8sboard.opic-dev.ccoe.tech)` → 141:18091/18090
 - [x] 真实数据：`cic3fs` 集群、kubeconfig、节点/命名空间/Pod/部署可见
 - [x] 浏览器逐页访问 53/53，0 路由错误、0 JS 错误
+- [x] 第三轮部署：backend `bad0609-kb6` / frontend `bad0609-kb6`，goose 版本 19
+- [x] 三节点 Traefik 新增 `PathPrefix(/k8s-api|/k8s-upload|/k8s-download)` → 141:18091
+- [x] `kb-schema/self-check` 实测 expected=25 / present=25 / healthy=true
+- [x] `restart-full-sync` 实测 33/33 资源成功、883 条缓存行、failed=0
+- [x] Cached=true / false 均返回 108 条 configmaps，数据一致
+- [x] `/k8s-api/3/api/v1/namespaces/default` 代理实测返回 Namespace/Active；非法路径 `/healthz` 返回 500
+- [x] 浏览器复验：YAML/Cached 按钮到位、Cached 切换 10/10 行、YAML modal 渲染、0 JS 错误
 - [ ] 跨平台 Windows 未执行
+- [ ] 容器文件上传下载未在真实 Pod 做往返（tar 流单测覆盖路径/命令拼接，端到端需含 tar 二进制的 Pod）
 
 ## 验收结论
 
