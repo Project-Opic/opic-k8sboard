@@ -22,8 +22,8 @@ import (
 // kuboardOK 复刻参照实现的响应包封。Swagger 要求 message/exception/warnings 也存在。
 func kuboardOK(c *gin.Context, data any) {
 	c.JSON(200, gin.H{
-		"code": 200, "message": "success", "exception": "", "data": data,
-		"timestamp": time.Now().Format("2006-01-02T15:04:05.000Z07:00"), "warnings": []string{},
+		"code": 200, "data": data,
+		"timestamp": time.Now().Format("2006-01-02T15:04:05.000Z07:00"),
 	})
 }
 
@@ -39,8 +39,8 @@ func kuboardStr(v any) string {
 
 func kuboardFail(c *gin.Context, err error) {
 	c.JSON(500, gin.H{
-		"code": 500, "message": err.Error(), "exception": "", "data": nil,
-		"timestamp": time.Now().Format("2006-01-02T15:04:05.000Z07:00"), "warnings": []string{},
+		"code": 500, "data": nil,
+		"timestamp": time.Now().Format("2006-01-02T15:04:05.000Z07:00"), "message": err.Error(),
 	})
 }
 
@@ -85,7 +85,7 @@ func KuboardClusterList(c *gin.Context) {
 // KuboardCacheResources GET /api/cluster.kuboard.cn/v4/cluster-cache/cache-resources
 // 资源清单逐字取自参照实例 v4.3.7.2 的实抓响应（reference/openapi.json 未给出枚举）。
 var kuboardCacheResources = []gin.H{
-	{"apiGroup": "", "resource": "pods", "syncType": "watch"},
+	{"apiGroup": ":", "resource": "pods", "syncType": "watch"},
 	{"apiGroup": "", "resource": "namespaces", "syncType": "polling"},
 	{"apiGroup": "", "resource": "nodes", "syncType": "polling"},
 	{"apiGroup": "", "resource": "events", "syncType": "watch"},
@@ -99,17 +99,25 @@ var kuboardCacheResources = []gin.H{
 	{"apiGroup": "", "resource": "configmaps", "syncType": "polling"},
 	{"apiGroup": "", "resource": "secrets", "syncType": "polling"},
 	{"apiGroup": "", "resource": "persistentvolumeclaims", "syncType": "polling"},
-	{"apiGroup": "", "resource": "persistentvolumes", "syncType": "polling"},
-	{"apiGroup": "storage.k8s.io", "resource": "storageclasses", "syncType": "polling"},
-	{"apiGroup": "batch", "resource": "jobs", "syncType": "watch"},
-	{"apiGroup": "batch", "resource": "cronjobs", "syncType": "watch"},
+	{"apiGroup": "networking.k8s.io", "resource": "ingresses", "syncType": "polling"},
+	{"apiGroup": "networking.k8s.io", "resource": "networkpolicies", "syncType": "polling"},
 	{"apiGroup": "autoscaling", "resource": "horizontalpodautoscalers", "syncType": "polling"},
-	{"apiGroup": "networking.k8s.io", "resource": "ingresses", "syncType": "watch"},
+	{"apiGroup": "batch", "resource": "jobs", "syncType": "polling"},
+	{"apiGroup": "batch", "resource": "cronjobs", "syncType": "polling"},
 	{"apiGroup": "rbac.authorization.k8s.io", "resource": "roles", "syncType": "polling"},
 	{"apiGroup": "rbac.authorization.k8s.io", "resource": "rolebindings", "syncType": "polling"},
-	{"apiGroup": "rbac.authorization.k8s.io", "resource": "clusterroles", "syncType": "polling"},
-	{"apiGroup": "rbac.authorization.k8s.io", "resource": "clusterrolebindings", "syncType": "polling"},
 	{"apiGroup": "", "resource": "serviceaccounts", "syncType": "polling"},
+	{"apiGroup": "admissionregistration.k8s.io", "resource": "mutatingwebhookconfigurations", "syncType": "polling"},
+	{"apiGroup": "admissionregistration.k8s.io", "resource": "validatingwebhookconfigurations", "syncType": "polling"},
+	{"apiGroup": "admissionregistration.k8s.io", "resource": "validatingadmissionpolicies", "syncType": "polling"},
+	{"apiGroup": "admissionregistration.k8s.io", "resource": "validatingadmissionpolicybindings", "syncType": "polling"},
+	{"apiGroup": "flowcontrol.apiserver.k8s.io", "resource": "flowschemas", "syncType": "polling"},
+	{"apiGroup": "flowcontrol.apiserver.k8s.io", "resource": "prioritylevelconfigurations", "syncType": "polling"},
+	{"apiGroup": "node.k8s.io", "resource": "runtimeclasses", "syncType": "polling"},
+	{"apiGroup": "resource.k8s.io", "resource": "resourceclaims", "syncType": "watch"},
+	{"apiGroup": "resource.k8s.io", "resource": "resourceclaimtemplates", "syncType": "watch"},
+	{"apiGroup": "resource.k8s.io", "resource": "resourceslices", "syncType": "watch"},
+	{"apiGroup": "resource.k8s.io", "resource": "podschedulingreadiness", "syncType": "watch"},
 }
 
 func KuboardCacheResources(c *gin.Context) { kuboardOK(c, kuboardCacheResources) }
