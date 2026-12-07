@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Button, Card, Input, Select, Space, Table, Tag, Tooltip, message } from 'antd'
-import { SearchOutlined, ReloadOutlined, DownloadOutlined } from '@ant-design/icons'
+import { Button, Card, Input, Modal, Select, Space, Table, Tag, Tooltip, message } from 'antd'
+import { SearchOutlined, ReloadOutlined, DownloadOutlined, ExpandOutlined } from '@ant-design/icons'
 import type { ColumnsType } from 'antd/es/table'
 import { clusterApi, type K8sCluster } from '../../api/k8s/cluster'
 import { kuboardApi, type KuboardResourceRow } from '../../api/kuboard'
@@ -22,10 +22,17 @@ const COLUMN_FIELDS: Record<string, keyof KuboardResourceRow> = {
   Capacity: 'summary', 'Storage Class': 'summary', 'Bound to PVC': 'bound_to_pvc',
   'Data Entries': 'summary', Immutable: 'summary', Binary: 'summary', Size: 'summary',
   'Target Object': 'summary', Reason: 'reason', Count: 'count', 'Is Alive': 'status',
-  'Dead Time': 'creation_timestamp', Reference: 'summary', Replicas: 'summary',
+  'Dead Time': 'creation_timestamp', Reference: 'summary', Replicas: 'ready',
   Completions: 'summary', Duration: 'status', Schedule: 'summary', 'Active Jobs': 'count',
   'Last Schedule': 'last_schedule', Rules: 'rules', Scope: 'summary',
   'API Group': 'api_group', Kind: 'kind', 'Creation Time': 'creation_timestamp',
+  'Image Pull Secrets': 'image_pull_secrets', 'Automount Token': 'automount_token',
+  'Default Class': 'default_class', Controller: 'controller', Description: 'description',
+  'Pod Selector': 'pod_selector', 'Ingress Rules': 'ingress_rules', 'Egress Rules': 'egress_rules',
+  'Bound Role': 'bound_role', 'Resource Scope': 'resource_scope',
+  'Gateway Class': 'gateway_class', Listeners: 'listeners', Addresses: 'addresses',
+  Hostnames: 'hostnames', 'Parent Refs': 'parent_refs', From: 'from', To: 'to',
+  'Image Tag': 'image_tag', 'Creation Timestamp': 'creation_timestamp',
 }
 
 const statusColor = (value: string): string => {
@@ -49,6 +56,7 @@ export default function KuboardResourcePage({ config }: { config: KuboardPageCon
   const [namespaces, setNamespaces] = useState<string[]>([])
   const [scope, setScope] = useState<'multi' | 'single'>('multi')
   const [cached, setCached] = useState(false)
+  const [expanded, setExpanded] = useState(false)
   const [namespace, setNamespace] = useState<string | undefined>()
   const [keyword, setKeyword] = useState('')
   const [query, setQuery] = useState({ q: '', namespace: undefined as string | undefined })
@@ -57,6 +65,8 @@ export default function KuboardResourcePage({ config }: { config: KuboardPageCon
   const [columns, setColumns] = useState<string[]>([])
   const [total, setTotal] = useState(0)
   const [loading, setLoading] = useState(false)
+  const [detail, setDetail] = useState<Record<string, unknown> | null>(null)
+  const [editor, setEditor] = useState<{ row: KuboardResourceRow; text: string } | null>(null)
 
   useEffect(() => {
     clusterApi.list({ page: 1, size: 200 }).then((res) => {
@@ -91,6 +101,39 @@ export default function KuboardResourcePage({ config }: { config: KuboardPageCon
 
   useEffect(() => { void load() }, [load])
 
+  const openDetail = async (row: KuboardResourceRow) => {
+    try {
+      const obj = await kuboardApi.item(config.resource, { cluster, namespace: row.namespace || undefined, name: row.name })
+      setDetail(obj)
+    } catch {
+      message.error('详情加载失败')
+    }
+  }
+
+  const openEditor = async (row: KuboardResourceRow) => {
+    try {
+      const obj = await kuboardApi.item(config.resource, { cluster, namespace: row.namespace || undefined, name: row.name })
+      setEditor({ row, text: JSON.stringify(obj, null, 2) })
+    } catch {
+      message.error('对象加载失败')
+    }
+  }
+
+  const saveEditor = async () => {
+    if (!editor) return
+    try {
+      const patch = JSON.parse(editor.text) as Record<string, unknown>
+      await kuboardApi.patch(config.resource, {
+        cluster, namespace: editor.row.namespace || undefined, name: editor.row.name, patch,
+      })
+      message.success('资源已更新')
+      setEditor(null)
+      void load()
+    } catch {
+      message.error('保存失败：请检查 JSON 或权限')
+    }
+  }
+
   const tableColumns = useMemo<ColumnsType<KuboardResourceRow>>(() => {
     const fields = columns.length ? columns : ['Name', 'Cluster', 'Namespace', 'Status', 'Creation Time', 'Operation']
     return fields.map((label) => {
@@ -99,8 +142,8 @@ export default function KuboardResourcePage({ config }: { config: KuboardPageCon
           title: 'Operation', key: 'operation', width: 160,
           render: (_: unknown, row: KuboardResourceRow) => (
             <Space size={4}>
-              <Button type="link" size="small" onClick={() => message.info(`${row.name}：详情行为在后续批次补齐`)}>Details</Button>
-              <Button type="link" size="small" onClick={() => message.info(`${row.name}：编辑行为在后续批次补齐`)}>Edit</Button>
+              <Button type="link" size="small" onClick={() => void openDetail(row)}>Details</Button>
+              <Button type="link" size="small" onClick={() => void openEditor(row)}>Edit</Button>
             </Space>
           ),
         }
@@ -122,6 +165,7 @@ export default function KuboardResourcePage({ config }: { config: KuboardPageCon
         },
       }
     })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [clusters, columns])
 
   const exportCsv = () => {
@@ -140,60 +184,72 @@ export default function KuboardResourcePage({ config }: { config: KuboardPageCon
   }
 
   return (
-    <Card
-      title={<span>{config.title}</span>}
-      extra={<Space>
-        <Tooltip title="参照实现的缓存同步由后台 watch 完成，本兼容视图直连 K8s API">
-          <Tag color={cached ? 'blue' : 'default'}>Cached</Tag>
-        </Tooltip>
-        <Button size="small" type={scope === 'multi' ? 'primary' : 'default'} onClick={() => { setScope('multi'); setQuery((q) => ({ ...q, namespace: undefined })); setPage(1) }}>Multi-scope</Button>
-        <Button size="small" type={scope === 'single' ? 'primary' : 'default'} onClick={() => setScope('single')}>Single scope</Button>
-      </Space>}
-    >
-      <Space wrap style={{ marginBottom: 16 }}>
-        <Select
-          style={{ width: 200 }}
-          placeholder="选择集群"
-          value={cluster}
-          onChange={(v) => { setCluster(v); setPage(1) }}
-          options={clusters.map((c) => ({ label: c.name, value: c.id }))}
-        />
-        {config.namespaced && scope === 'single' && (
-          <Select
-            allowClear
-            style={{ width: 200 }}
-            placeholder="选择名称空间"
-            value={namespace}
-            onChange={(v) => { setNamespace(v); setQuery((q) => ({ ...q, namespace: v })); setPage(1) }}
-            options={namespaces.map((ns) => ({ label: ns, value: ns }))}
+    <>
+      <div className="k8s-ux">
+        <Card
+          title={<span>{config.title}</span>}
+          extra={<Space>
+            <Tooltip title="参照实现的缓存同步由后台 watch 完成，本兼容视图直连 K8s API">
+              <Button size="small" type={cached ? 'primary' : 'default'} onClick={() => setCached(!cached)}>Cached</Button>
+            </Tooltip>
+            <Button size="small" type={scope === 'multi' ? 'primary' : 'default'} onClick={() => { setScope('multi'); setQuery((q) => ({ ...q, namespace: undefined })); setPage(1) }}>Multi-scope</Button>
+            <Button size="small" type={scope === 'single' ? 'primary' : 'default'} onClick={() => setScope('single')}>Single scope</Button>
+          </Space>}
+        >
+          <Space wrap style={{ marginBottom: 16 }}>
+            <Select
+              style={{ width: 200 }}
+              placeholder="选择集群"
+              value={cluster}
+              onChange={(v) => { setCluster(v); setPage(1) }}
+              options={clusters.map((c) => ({ label: c.name, value: c.id }))}
+            />
+            {config.namespaced && scope === 'single' && (
+              <Select
+                allowClear
+                style={{ width: 200 }}
+                placeholder="选择名称空间"
+                value={namespace}
+                onChange={(v) => { setNamespace(v); setQuery((q) => ({ ...q, namespace: v })); setPage(1) }}
+                options={namespaces.map((ns) => ({ label: ns, value: ns }))}
+              />
+            )}
+            <Input
+              allowClear
+              style={{ width: 240 }}
+              prefix={<SearchOutlined />}
+              placeholder="Search"
+              value={keyword}
+              onChange={(e) => setKeyword(e.target.value)}
+              onPressEnter={() => { setQuery((q) => ({ ...q, q: keyword })); setPage(1) }}
+            />
+            <Button icon={<SearchOutlined />} onClick={() => { setQuery((q) => ({ ...q, q: keyword })); setPage(1) }}>Search</Button>
+            <Button icon={<ReloadOutlined />} onClick={() => { setKeyword(''); setQuery({ q: '', namespace: undefined }); setPage(1); void load() }}>Reset</Button>
+            <Button icon={<ExpandOutlined />} onClick={() => setExpanded(!expanded)}>Expand</Button>
+            <Button icon={<DownloadOutlined />} onClick={exportCsv}>Export CSV</Button>
+          </Space>
+          <Table
+            rowKey={(row) => `${row.cluster}-${row.namespace}-${row.name}`}
+            columns={tableColumns}
+            dataSource={rows}
+            loading={loading}
+            size={expanded ? 'large' : 'middle'}
+            scroll={expanded ? { x: 'max-content' } : undefined}
+            pagination={{
+              current: page, pageSize: 10, total,
+              onChange: (p) => setPage(p),
+              showTotal: (t) => `共 ${t} 项`,
+            }}
+            locale={{ emptyText: clusters.length === 0 ? '暂无可访问的集群，请先在集群接入中导入' : '暂无数据' }}
           />
-        )}
-        <Input
-          allowClear
-          style={{ width: 240 }}
-          prefix={<SearchOutlined />}
-          placeholder="Search"
-          value={keyword}
-          onChange={(e) => setKeyword(e.target.value)}
-          onPressEnter={() => { setQuery((q) => ({ ...q, q: keyword })); setPage(1) }}
-        />
-        <Button icon={<SearchOutlined />} onClick={() => { setQuery((q) => ({ ...q, q: keyword })); setPage(1) }}>Search</Button>
-        <Button icon={<ReloadOutlined />} onClick={() => { setKeyword(''); setQuery({ q: '', namespace: undefined }); setPage(1); void load() }}>Reset</Button>
-        <Button icon={<DownloadOutlined />} onClick={exportCsv}>Export CSV</Button>
-      </Space>
-      <Table
-        rowKey={(row) => `${row.cluster}-${row.namespace}-${row.name}`}
-        columns={tableColumns}
-        dataSource={rows}
-        loading={loading}
-        size="middle"
-        pagination={{
-          current: page, pageSize: 10, total,
-          onChange: (p) => setPage(p),
-          showTotal: (t) => `共 ${t} 项`,
-        }}
-        locale={{ emptyText: clusters.length === 0 ? '暂无可访问的集群，请先在集群接入中导入' : '暂无数据' }}
-      />
-    </Card>
+        </Card>
+      </div>
+      <Modal title="对象详情" open={!!detail} onCancel={() => setDetail(null)} footer={null} width={860}>
+        <pre style={{ maxHeight: 560, overflow: 'auto', fontSize: 12 }}>{JSON.stringify(detail || {}, null, 2)}</pre>
+      </Modal>
+      <Modal title={`编辑 ${editor?.row.name || ''}`} open={!!editor} onOk={() => void saveEditor()} onCancel={() => setEditor(null)} width={860}>
+        <Input.TextArea rows={22} value={editor?.text || ''} onChange={(e) => setEditor(editor ? { ...editor, text: e.target.value } : null)} />
+      </Modal>
+    </>
   )
 }

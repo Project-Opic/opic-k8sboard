@@ -27,8 +27,24 @@ func TestKuboardResourceColumns(t *testing.T) {
 			}
 		}
 	}
-	if len(defs) < 22 {
-		t.Fatalf("core resource coverage = %d, want >= 22", len(defs))
+	if len(defs) < 35 {
+		t.Fatalf("resource coverage = %d, want >= 35", len(defs))
+	}
+	for _, resource := range []string{
+		"limitranges", "resourcequotas", "serviceaccounts", "ingressclasses",
+		"networkpolicies", "rolebindings", "clusterroles", "clusterrolebindings",
+		"gatewayclasses", "gateways", "httproutes", "tlsroutes", "tcproutes",
+		"udproutes", "grpcroutes", "referencegrants", "customresourcedefinitions",
+	} {
+		if len(defs[resource]) == 0 {
+			t.Fatalf("missing resource definition: %s", resource)
+		}
+	}
+	if got := defs["serviceaccounts"]; len(got) != 8 || got[4] != "Image Pull Secrets" || got[5] != "Automount Token" {
+		t.Fatalf("serviceaccounts columns = %v", got)
+	}
+	if got := defs["gateways"]; len(got) != 8 || got[3] != "Gateway Class" || got[4] != "Listeners" {
+		t.Fatalf("gateways columns = %v", got)
 	}
 }
 

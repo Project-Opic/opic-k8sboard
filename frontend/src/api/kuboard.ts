@@ -56,6 +56,14 @@ export const KUBOARD_RESOURCES = [
   { key: 'ingresses', label: '路由', group: '服务与网络' },
   { key: 'ingressclasses', label: 'Ingress 类', group: '服务与网络' },
   { key: 'networkpolicies', label: '网络策略', group: '服务与网络' },
+  { key: 'gatewayclasses', label: '网关类', group: '服务与网络' },
+  { key: 'gateways', label: '网关', group: '服务与网络' },
+  { key: 'httproutes', label: 'HTTP 路由', group: '服务与网络' },
+  { key: 'tlsroutes', label: 'TLS 路由', group: '服务与网络' },
+  { key: 'tcproutes', label: 'TCP 路由', group: '服务与网络' },
+  { key: 'udproutes', label: 'UDP 路由', group: '服务与网络' },
+  { key: 'grpcroutes', label: 'gRPC 路由', group: '服务与网络' },
+  { key: 'referencegrants', label: '跨命名空间引用授权', group: '服务与网络' },
   { key: 'configmaps', label: '配置字典', group: '配置与存储' },
   { key: 'secrets', label: '密文', group: '配置与存储' },
   { key: 'storageclasses', label: '存储类', group: '配置与存储' },
@@ -75,5 +83,11 @@ export const kuboardApi = {
   },
   namespaceOptions(cluster?: number) {
     return http.get<{ namespaces: string[] }>('/api/v1/k8s/resources/namespace-options', { cluster })
+  },
+  item(resource: string, params: { cluster?: number; namespace?: string; name: string }) {
+    return http.get<Record<string, unknown>>(`/api/v1/kuboard/resources/${resource}/item`, params)
+  },
+  patch(resource: string, data: { cluster?: number; namespace?: string; name: string; patch: Record<string, unknown> }) {
+    return http.put<Record<string, unknown>>(`/api/v1/kuboard/resources/${resource}/item`, data)
   },
 }

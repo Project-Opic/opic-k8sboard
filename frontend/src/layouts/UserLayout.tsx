@@ -42,7 +42,7 @@ import {
 } from '@ant-design/icons'
 import { useSelector } from 'react-redux'
 import { authApi, type MenuItem } from '../api/auth'
-import { KUBOARD_RESOURCES } from '../api/kuboard'
+import { KUBOARD_MENU_TREE, KUBOARD_ROUTE_LABELS, type KuboardMenuNode } from '../api/kuboard-menu'
 import { assistantApi } from '../api/assistant'
 import AIChatWorkspace from '../components/AIChatWorkspace'
 import { clearToken } from '../api/request'
@@ -177,25 +177,21 @@ const WORKBENCH_K8S_MENU: AntdMenuItem = {
   ],
 }
 
-/** Kuboard V4 兼容视图：菜单分组与叶子逐项取自参照站 login-menu（本轮核心闭环 27 项）。 */
-const KUBOARD_GROUPS = ['集群管理', '工作负载', '服务与网络', '配置与存储', '集群资源', '定制资源', '运维与可观测']
+/** Kuboard V4 兼容视图：直接消费参照站 login-menu 生成的 73 节点菜单树。 */
+function kuboardMenuNode(node: KuboardMenuNode, index: number): AntdMenuItem {
+  const icon = <UnorderedListOutlined />
+  const children = (node.children || []).map(kuboardMenuNode)
+  if (children.length) {
+    return { key: `dir-kuboard-${index}-${node.path}`, icon, label: node.title, children }
+  }
+  return { key: node.target, icon, label: node.title }
+}
+
 const WORKBENCH_KUBOARD_MENU: AntdMenuItem = {
   key: 'dir-kuboard-workbench',
   icon: <CloudServerOutlined />,
   label: 'Kuboard 视图',
-  children: [
-    { key: '/kuboard/clusters', icon: <CloudServerOutlined />, label: 'Kubernetes 集群' },
-    ...KUBOARD_GROUPS.map((group): AntdMenuItem => ({
-      key: `dir-kuboard-${group}`,
-      icon: <CloudServerOutlined />,
-      label: group,
-      children: KUBOARD_RESOURCES.filter((r) => r.group === group).map((r): AntdMenuItem => ({
-        key: `/kuboard/resources/${r.key}`,
-        icon: <UnorderedListOutlined />,
-        label: r.label,
-      })),
-    })),
-  ],
+  children: KUBOARD_MENU_TREE.map(kuboardMenuNode),
 }
 
 const WORKBENCH_DASHBOARD_MENU: AntdMenuItem = {
@@ -235,7 +231,7 @@ const WORKBENCH_FIXED_LABELS: Record<string, string> = {
   '/k8s/audit': '操作审计',
   '/machines/servers': '机器列表',
   '/kuboard/clusters': 'Kubernetes 集群',
-  ...Object.fromEntries(KUBOARD_RESOURCES.map((r) => [`/kuboard/resources/${r.key}`, r.label])),
+  ...KUBOARD_ROUTE_LABELS,
 }
 
 function collectLabels(menus: MenuItem[], map: Map<string, string>) {

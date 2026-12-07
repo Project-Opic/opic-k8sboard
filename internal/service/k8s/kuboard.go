@@ -8,7 +8,9 @@
 package k8s
 
 import (
+	"errors"
 	"fmt"
+	"net/http"
 	"sort"
 	"strings"
 	"time"
@@ -37,15 +39,15 @@ var kuboardResources = map[string]kuboardResourceDef{
 	},
 	"limitranges": {
 		apiGroup: "", resource: "limitranges", path: "/api/v1/namespaces/%s/limitranges", allPath: "/api/v1/limitranges",
-		namespaced: true, columns: []string{"Name", "Cluster", "Namespace", "Limits", "Creation Time", "Operation"},
+		namespaced: true, columns: []string{"Name", "Cluster", "Namespace", "Creation Time", "Operation"},
 	},
 	"resourcequotas": {
 		apiGroup: "", resource: "resourcequotas", path: "/api/v1/namespaces/%s/resourcequotas", allPath: "/api/v1/resourcequotas",
-		namespaced: true, columns: []string{"Name", "Cluster", "Namespace", "Hard", "Used", "Creation Time", "Operation"},
+		namespaced: true, columns: []string{"Name", "Cluster", "Namespace", "Creation Time", "Operation"},
 	},
 	"serviceaccounts": {
 		apiGroup: "", resource: "serviceaccounts", path: "/api/v1/namespaces/%s/serviceaccounts", allPath: "/api/v1/serviceaccounts",
-		namespaced: true, columns: []string{"Name", "Cluster", "Namespace", "Secrets", "Creation Time", "Operation"},
+		namespaced: true, columns: []string{"Name", "Cluster", "Namespace", "Secrets", "Image Pull Secrets", "Automount Token", "Creation Time", "Operation"},
 	},
 	// ---- 工作负载 ----
 	"deployments": {
@@ -67,11 +69,11 @@ var kuboardResources = map[string]kuboardResourceDef{
 	"horizontalpodautoscalers": {
 		apiGroup: "autoscaling", resource: "horizontalpodautoscalers",
 		path: "/apis/autoscaling/v2/namespaces/%s/horizontalpodautoscalers", allPath: "/apis/autoscaling/v2/horizontalpodautoscalers",
-		namespaced: true, columns: []string{"Name", "Cluster", "Namespace", "Status", "Reference", "Replicas", "Creation Time", "Operation"},
+		namespaced: true, columns: []string{"Name", "Cluster", "Namespace", "Reference", "Replicas", "Creation Time", "Operation"},
 	},
 	"jobs": {
 		apiGroup: "batch", resource: "jobs", path: "/apis/batch/v1/namespaces/%s/jobs", allPath: "/apis/batch/v1/jobs",
-		namespaced: true, columns: []string{"Name", "Cluster", "Namespace", "Status", "Completions", "Duration", "Creation Time", "Operation"},
+		namespaced: true, columns: []string{"Name", "Cluster", "Namespace", "Completions", "Duration", "Creation Time", "Operation"},
 	},
 	"cronjobs": {
 		apiGroup: "batch", resource: "cronjobs", path: "/apis/batch/v1/namespaces/%s/cronjobs", allPath: "/apis/batch/v1/cronjobs",
@@ -94,12 +96,12 @@ var kuboardResources = map[string]kuboardResourceDef{
 	"ingressclasses": {
 		apiGroup: "networking.k8s.io", resource: "ingressclasses",
 		path: "/apis/networking.k8s.io/v1/ingressclasses", allPath: "/apis/networking.k8s.io/v1/ingressclasses",
-		columns: []string{"Name", "Cluster", "Controller", "Creation Time", "Operation"},
+		columns: []string{"Name", "Cluster", "Default Class", "Controller", "Creation Time", "Operation"},
 	},
 	"networkpolicies": {
 		apiGroup: "networking.k8s.io", resource: "networkpolicies",
 		path: "/apis/networking.k8s.io/v1/namespaces/%s/networkpolicies", allPath: "/apis/networking.k8s.io/v1/networkpolicies",
-		namespaced: true, columns: []string{"Name", "Cluster", "Namespace", "Policy Types", "Creation Time", "Operation"},
+		namespaced: true, columns: []string{"Name", "Cluster", "Namespace", "Policy Types", "Pod Selector", "Ingress Rules", "Egress Rules", "Creation Time", "Operation"},
 	},
 	// ---- 配置与存储 ----
 	"configmaps": {
@@ -132,22 +134,63 @@ var kuboardResources = map[string]kuboardResourceDef{
 	"rolebindings": {
 		apiGroup: "rbac.authorization.k8s.io", resource: "rolebindings",
 		path: "/apis/rbac.authorization.k8s.io/v1/namespaces/%s/rolebindings", allPath: "/apis/rbac.authorization.k8s.io/v1/rolebindings",
-		namespaced: true, columns: []string{"Name", "Cluster", "Namespace", "Role", "Subjects", "Creation Time", "Operation"},
+		namespaced: true, columns: []string{"Name", "Cluster", "Namespace", "Bound Role", "Subjects", "Creation Time", "Operation"},
 	},
 	"clusterroles": {
 		apiGroup: "rbac.authorization.k8s.io", resource: "clusterroles",
 		path: "/apis/rbac.authorization.k8s.io/v1/clusterroles", allPath: "/apis/rbac.authorization.k8s.io/v1/clusterroles",
-		columns: []string{"Name", "Cluster", "Rules", "Creation Time", "Operation"},
+		columns: []string{"Name", "Cluster", "Rules", "Resource Scope", "Creation Time", "Operation"},
 	},
 	"clusterrolebindings": {
 		apiGroup: "rbac.authorization.k8s.io", resource: "clusterrolebindings",
 		path: "/apis/rbac.authorization.k8s.io/v1/clusterrolebindings", allPath: "/apis/rbac.authorization.k8s.io/v1/clusterrolebindings",
-		columns: []string{"Name", "Cluster", "Role", "Subjects", "Creation Time", "Operation"},
+		columns: []string{"Name", "Cluster", "Bound Role", "Subjects", "Creation Time", "Operation"},
 	},
 	"customresourcedefinitions": {
 		apiGroup: "apiextensions.k8s.io", resource: "customresourcedefinitions",
 		path: "/apis/apiextensions.k8s.io/v1/customresourcedefinitions", allPath: "/apis/apiextensions.k8s.io/v1/customresourcedefinitions",
-		columns: []string{"Name", "Cluster", "Status", "API Group", "Kind", "Scope", "Creation Time", "Operation"},
+		columns: []string{"Name", "Cluster", "API Group", "Kind", "Scope", "Creation Time", "Operation"},
+	},
+	// ---- Gateway API（参照站「服务与网络 → 网关」8 项）----
+	"gatewayclasses": {
+		apiGroup: "gateway.networking.k8s.io", resource: "gatewayclasses",
+		path: "/apis/gateway.networking.k8s.io/v1/gatewayclasses", allPath: "/apis/gateway.networking.k8s.io/v1/gatewayclasses",
+		columns: []string{"Name", "Cluster", "Controller", "Description", "Creation Time", "Operation"},
+	},
+	"gateways": {
+		apiGroup: "gateway.networking.k8s.io", resource: "gateways",
+		path: "/apis/gateway.networking.k8s.io/v1/namespaces/%s/gateways", allPath: "/apis/gateway.networking.k8s.io/v1/gateways",
+		namespaced: true, columns: []string{"Name", "Cluster", "Namespace", "Gateway Class", "Listeners", "Addresses", "Creation Time", "Operation"},
+	},
+	"httproutes": {
+		apiGroup: "gateway.networking.k8s.io", resource: "httproutes",
+		path: "/apis/gateway.networking.k8s.io/v1/namespaces/%s/httproutes", allPath: "/apis/gateway.networking.k8s.io/v1/httproutes",
+		namespaced: true, columns: []string{"Name", "Cluster", "Namespace", "Hostnames", "Parent Refs", "Rules", "Creation Time", "Operation"},
+	},
+	"tlsroutes": {
+		apiGroup: "gateway.networking.k8s.io", resource: "tlsroutes",
+		path: "/apis/gateway.networking.k8s.io/v1alpha2/namespaces/%s/tlsroutes", allPath: "/apis/gateway.networking.k8s.io/v1alpha2/tlsroutes",
+		namespaced: true, columns: []string{"Name", "Cluster", "Namespace", "Hostnames", "Parent Refs", "Rules", "Creation Time", "Operation"},
+	},
+	"tcproutes": {
+		apiGroup: "gateway.networking.k8s.io", resource: "tcproutes",
+		path: "/apis/gateway.networking.k8s.io/v1alpha2/namespaces/%s/tcproutes", allPath: "/apis/gateway.networking.k8s.io/v1alpha2/tcproutes",
+		namespaced: true, columns: []string{"Name", "Cluster", "Namespace", "Parent Refs", "Rules", "Creation Time", "Operation"},
+	},
+	"udproutes": {
+		apiGroup: "gateway.networking.k8s.io", resource: "udproutes",
+		path: "/apis/gateway.networking.k8s.io/v1alpha2/namespaces/%s/udproutes", allPath: "/apis/gateway.networking.k8s.io/v1alpha2/udproutes",
+		namespaced: true, columns: []string{"Name", "Cluster", "Namespace", "Parent Refs", "Rules", "Creation Time", "Operation"},
+	},
+	"grpcroutes": {
+		apiGroup: "gateway.networking.k8s.io", resource: "grpcroutes",
+		path: "/apis/gateway.networking.k8s.io/v1/namespaces/%s/grpcroutes", allPath: "/apis/gateway.networking.k8s.io/v1/grpcroutes",
+		namespaced: true, columns: []string{"Name", "Cluster", "Namespace", "Hostnames", "Parent Refs", "Rules", "Creation Time", "Operation"},
+	},
+	"referencegrants": {
+		apiGroup: "gateway.networking.k8s.io", resource: "referencegrants",
+		path: "/apis/gateway.networking.k8s.io/v1beta1/namespaces/%s/referencegrants", allPath: "/apis/gateway.networking.k8s.io/v1beta1/referencegrants",
+		namespaced: true, columns: []string{"Name", "Cluster", "Namespace", "From", "To", "Creation Time", "Operation"},
 	},
 	// ---- 运维与可观测 ----
 	"events": {
@@ -205,6 +248,23 @@ func kuboardReady(obj map[string]any, resource string) string {
 		return "NotReady"
 	}
 	return "NotReady"
+}
+
+func kuboardImageTag(obj map[string]any) string {
+	containers := make([]string, 0)
+	spec := jmap(jmap(obj["spec"])["template"])
+	for _, raw := range jarr(jmap(spec["spec"]), "containers") {
+		c := jmap(raw)
+		if image := jstr(c, "image"); image != "" {
+			parts := strings.Split(image, ":")
+			if len(parts) > 1 {
+				containers = append(containers, parts[len(parts)-1])
+			} else {
+				containers = append(containers, "latest")
+			}
+		}
+	}
+	return strings.Join(containers, ", ")
 }
 
 func kuboardReadyCount(obj map[string]any) string {
@@ -314,13 +374,28 @@ func kuboardSummary(obj map[string]any, resource string) string {
 		names := jmap(spec["names"])
 		return fmt.Sprintf("%s.%s / %s / %s", jstr(names, "plural"), jstr(spec, "group"),
 			jstr(names, "kind"), jstr(spec, "scope"))
+	case "gatewayclasses":
+		for _, raw := range jarr(spec, "parametersRef") {
+			_ = raw
+		}
+		return "-"
+	case "gateways":
+		return jstr(spec, "gatewayClassName")
+	case "httproutes", "tlsroutes", "grpcroutes":
+		return fmt.Sprintf("%d / %d", len(jarr(spec, "hostnames")), len(jarr(spec, "rules")))
+	case "tcproutes", "udproutes":
+		return fmt.Sprintf("%d", len(jarr(spec, "rules")))
+	case "referencegrants":
+		return fmt.Sprintf("%d / %d", len(jarr(spec, "from")), len(jarr(spec, "to")))
 	}
 	return "-"
 }
 
 // kuboardRow 把 K8s 原生对象收敛成 Kuboard 表格行。
 func kuboardRow(obj map[string]any, def kuboardResourceDef, clusterID int64) map[string]any {
-	meta := jmap(obj["metadata"])
+	meta, spec, status := jmap(obj["metadata"]), jmap(obj["spec"]), jmap(obj["status"])
+	_ = spec
+	_ = status
 	name := jstr(meta, "name")
 	ns := jstr(meta, "namespace")
 	labels := jmap(meta["labels"])
@@ -370,6 +445,86 @@ func kuboardRow(obj map[string]any, def kuboardResourceDef, clusterID int64) map
 		if len(parts) == 3 {
 			extra["api_group"], extra["kind"] = parts[0], parts[1]
 		}
+	}
+	if def.resource == "serviceaccounts" {
+		secrets := make([]string, 0)
+		for _, raw := range jarr(obj, "secrets") {
+			secrets = append(secrets, jstr(jmap(raw), "name"))
+		}
+		extra["image_pull_secrets"] = strings.Join(secrets, ", ")
+		extra["automount_token"] = "-"
+		if v, ok := obj["automountServiceAccountToken"]; ok {
+			extra["automount_token"] = fmt.Sprint(v)
+		}
+	}
+	if def.resource == "ingressclasses" {
+		extra["default_class"] = "-"
+		annotations := jmap(meta["annotations"])
+		if v := annotations["ingressclass.kubernetes.io/is-default-class"]; v != nil {
+			extra["default_class"] = fmt.Sprint(v)
+		}
+	}
+	if def.resource == "networkpolicies" {
+		extra["pod_selector"] = fmt.Sprint(jmap(spec["podSelector"]))
+		extra["ingress_rules"] = len(jarr(spec, "ingress"))
+		extra["egress_rules"] = len(jarr(spec, "egress"))
+	}
+	if def.resource == "roles" || def.resource == "clusterroles" {
+		extra["bound_role"] = name
+		extra["resource_scope"] = "namespaced"
+		if def.resource == "clusterroles" {
+			extra["resource_scope"] = "cluster"
+		}
+	}
+	if def.resource == "rolebindings" || def.resource == "clusterrolebindings" {
+		extra["bound_role"] = jstr(jmap(obj["roleRef"]), "name")
+	}
+	if def.resource == "deployments" || def.resource == "statefulsets" || def.resource == "daemonsets" {
+		extra["image_tag"] = kuboardImageTag(obj)
+	}
+	if def.resource == "gatewayclasses" {
+		extra["controller"] = jstr(spec, "controllerName")
+		extra["description"] = "-"
+	}
+	if def.resource == "gateways" {
+		extra["gateway_class"] = jstr(spec, "gatewayClassName")
+		listeners := make([]string, 0)
+		for _, raw := range jarr(spec, "listeners") {
+			l := jmap(raw)
+			listeners = append(listeners, fmt.Sprintf("%s:%v/%s", jstr(l, "name"), jnum(l, "port"), jstr(l, "protocol")))
+		}
+		extra["listeners"] = strings.Join(listeners, ", ")
+		addresses := make([]string, 0)
+		for _, raw := range jarr(status, "addresses") {
+			a := jmap(raw)
+			addresses = append(addresses, jstr(a, "value"))
+		}
+		extra["addresses"] = strings.Join(addresses, ", ")
+	}
+	if strings.HasSuffix(def.resource, "routes") {
+		hosts := make([]string, 0)
+		for _, h := range jarr(spec, "hostnames") {
+			hosts = append(hosts, fmt.Sprint(h))
+		}
+		extra["hostnames"] = strings.Join(hosts, ", ")
+		parents := make([]string, 0)
+		for _, raw := range jarr(spec, "parentRefs") {
+			p := jmap(raw)
+			parents = append(parents, fmt.Sprintf("%s/%s", jstr(p, "kind"), jstr(p, "name")))
+		}
+		extra["parent_refs"] = strings.Join(parents, ", ")
+		extra["rules"] = len(jarr(spec, "rules"))
+	}
+	if def.resource == "referencegrants" {
+		from, to := make([]string, 0), make([]string, 0)
+		for _, raw := range jarr(spec, "from") {
+			from = append(from, fmt.Sprint(jmap(raw)["namespace"]))
+		}
+		for _, raw := range jarr(spec, "to") {
+			t := jmap(raw)
+			to = append(to, fmt.Sprintf("%s/%s", jstr(t, "kind"), jstr(t, "name")))
+		}
+		extra["from"], extra["to"] = strings.Join(from, ", "), strings.Join(to, ", ")
 	}
 	row := map[string]any{
 		"name": name, "namespace": ns, "cluster": clusterID, "uid": jstr(meta, "uid"),
@@ -436,4 +591,56 @@ func KuboardResourceList(q ResourceQuery) (map[string]any, error) {
 		"items": items[start:end], "total": total, "page": page, "pageSize": size,
 		"resource": def.resource, "apiGroup": def.apiGroup, "columns": def.columns,
 	}, nil
+}
+
+// kuboardObjectPath 按兼容资源定义定位单个对象。name/namespace 做路径注入防护。
+func kuboardObjectPath(resource, namespace, name string) (string, kuboardResourceDef, error) {
+	def, ok := kuboardResources[strings.ToLower(strings.TrimSpace(resource))]
+	if !ok {
+		return "", def, fmt.Errorf("未知的资源类别：%s", resource)
+	}
+	if strings.TrimSpace(name) == "" || strings.ContainsAny(name, "/?") {
+		return "", def, errors.New("资源名称不合法")
+	}
+	if strings.ContainsAny(namespace, "/?") {
+		return "", def, errors.New("命名空间不合法")
+	}
+	return kuboardPath(def, namespace) + "/" + name, def, nil
+}
+
+// KuboardResourceItem 返回 K8s 原生对象，供兼容视图 Details/Edit 使用。
+func KuboardResourceItem(clusterID int64, resource, namespace, name string) (map[string]any, error) {
+	path, _, err := kuboardObjectPath(resource, namespace, name)
+	if err != nil {
+		return nil, err
+	}
+	r, err := newK8sRESTForCluster(clusterID)
+	if err != nil {
+		return nil, err
+	}
+	var obj map[string]any
+	if err := r.do(http.MethodGet, path, nil, &obj); err != nil {
+		return nil, err
+	}
+	return obj, nil
+}
+
+// KuboardResourcePatch 对单个对象打 JSON Merge Patch，保留 K8s 原生字段语义。
+func KuboardResourcePatch(clusterID int64, resource, namespace, name string, patch map[string]any) (map[string]any, error) {
+	path, _, err := kuboardObjectPath(resource, namespace, name)
+	if err != nil {
+		return nil, err
+	}
+	if len(patch) == 0 {
+		return nil, errors.New("补丁内容为空")
+	}
+	r, err := newK8sRESTForCluster(clusterID)
+	if err != nil {
+		return nil, err
+	}
+	var out map[string]any
+	if err := r.do(http.MethodPatch, path, patch, &out); err != nil {
+		return nil, err
+	}
+	return out, nil
 }

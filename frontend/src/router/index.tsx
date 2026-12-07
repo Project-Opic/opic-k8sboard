@@ -55,6 +55,8 @@ import Audit from '../pages/k8s/Audit'
 import K8sResourcePage, { RESOURCE_PAGE_CONFIGS } from '../pages/k8s/K8sResourcePage'
 import KuboardClustersPage from '../pages/kuboard/KuboardClustersPage'
 import KuboardResourcePage from '../pages/kuboard/KuboardResourcePage'
+import KuboardFeaturePage, { type KuboardFeatureKind } from '../pages/kuboard/KuboardFeaturePage'
+import { KUBOARD_ROUTE_LABELS } from '../api/kuboard-menu'
 import { KUBOARD_RESOURCES } from '../api/kuboard'
 import TenantPackages from '../admin/pages/system/TenantPackages'
 // 消息中心
@@ -149,6 +151,26 @@ function AdminGuard({ children }: { children: ReactNode }) {
   return <>{children}</>
 }
 
+const KUBOARD_FEATURE_KINDS: Record<string, KuboardFeatureKind> = {
+  '/kuboard/home/index': 'home',
+  '/kuboard/agent-change-plans': 'agent-plans',
+  '/kuboard/helm/releases/list': 'helm-list',
+  '/kuboard/helm/marketplace/list': 'helm-market',
+  '/kuboard/cluster/modify-version': 'modify-version',
+  '/kuboard/cluster/import': 'import',
+  '/kuboard/cluster/export': 'export',
+  '/kuboard/k8s/resource-map': 'resource-map',
+  '/kuboard/audit/event': 'audit-event',
+  '/kuboard/audit/policy': 'audit-policy',
+  '/kuboard/auth/users': 'users',
+  '/kuboard/auth/groups': 'groups',
+  '/kuboard/auth/roles': 'roles',
+  '/kuboard/config/systemconfigs': 'settings',
+  '/kuboard/config/license': 'license',
+  '/kuboard/config/health': 'health',
+  '/kuboard/config/backup': 'backup',
+}
+
 export default function AppRoutes() {
   return (
     <Routes>
@@ -212,6 +234,17 @@ export default function AppRoutes() {
           />
         ))}
         {/* 机器管理：独立顶层菜单，路径对齐上游 machines/servers */}
+
+        {Object.entries(KUBOARD_ROUTE_LABELS)
+          .filter(([path]) => !path.startsWith('/kuboard/resources/') && path !== '/kuboard/clusters')
+          .map(([path, label]) => (
+            <Route
+              key={path}
+              path={path.replace(/^\//, '')}
+              element={<KuboardFeaturePage kind={(KUBOARD_FEATURE_KINDS[path] || 'home') as KuboardFeatureKind} title={label} />}
+            />
+          ))}
+
         <Route path="machines/servers" element={<MachineList />} />
       </Route>
 

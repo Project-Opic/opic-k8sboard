@@ -175,3 +175,33 @@ func KuboardResourceList(c *gin.Context) {
 	}
 	common.OKJSON(c, out, "")
 }
+
+// KuboardResourceItem GET /api/v1/kuboard/resources/:resource/item
+func KuboardResourceItem(c *gin.Context) {
+	obj, err := svc.KuboardResourceItem(clusterIDOf(c), c.Param("resource"),
+		strings.TrimSpace(c.Query("namespace")), strings.TrimSpace(c.Query("name")))
+	if err != nil {
+		common.FailJSON(c, err)
+		return
+	}
+	common.OKJSON(c, obj, "")
+}
+
+// KuboardResourcePatch PUT /api/v1/kuboard/resources/:resource/item
+func KuboardResourcePatch(c *gin.Context) {
+	var body struct {
+		Namespace string         `json:"namespace"`
+		Name      string         `json:"name"`
+		Patch     map[string]any `json:"patch"`
+	}
+	if err := c.ShouldBindJSON(&body); err != nil {
+		common.FailJSON(c, err)
+		return
+	}
+	out, err := svc.KuboardResourcePatch(clusterIDOf(c), c.Param("resource"), body.Namespace, body.Name, body.Patch)
+	if err != nil {
+		common.FailJSON(c, err)
+		return
+	}
+	common.OKJSON(c, out, "资源已更新")
+}

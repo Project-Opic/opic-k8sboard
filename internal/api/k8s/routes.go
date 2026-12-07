@@ -80,7 +80,9 @@ func Register(v1 *gin.RouterGroup) {
 	authed.GET("/k8s/pods/exec/preflight", PodExecPreflight)
 
 	// ---- Kuboard V4 兼容视图（本轮核心闭环）：逐资源查询，字段口径见 porting/kuboard-v4 ----
+	authed.GET("/kuboard/resources/:resource/item", KuboardResourceItem)
 	authed.GET("/kuboard/resources/:resource", KuboardResourceList)
+	write.PUT("/kuboard/resources/:resource/item", KuboardResourcePatch)
 	// PodExec 走 RegisterTerminalRoutes 注册（需要 WSQueryToken 支持浏览器 WebSocket）。
 
 	// ---- IF-GOV 治理域（B 层 k8s_resource / k8s_observability / k8s_audit / k8s_platform）----

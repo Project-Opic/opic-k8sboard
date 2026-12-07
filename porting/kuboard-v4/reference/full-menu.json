@@ -1,0 +1,513 @@
+[
+  {
+    "depth": 0,
+    "path": "/home/index",
+    "title": "首页",
+    "en": "Home Page",
+    "children": 0
+  },
+  {
+    "depth": 0,
+    "path": "/agent-change-plans",
+    "title": "Agent 变更审批",
+    "en": "Agent Change Plans",
+    "children": 0
+  },
+  {
+    "depth": 0,
+    "path": "/cluster-management",
+    "title": "集群管理",
+    "en": "Cluster Management",
+    "children": 3
+  },
+  {
+    "depth": 1,
+    "path": "/cluster/clusters",
+    "title": "Kubernetes 集群",
+    "en": "Kubernetes Cluster",
+    "children": 4
+  },
+  {
+    "depth": 1,
+    "path": "/k8s/api/nodes",
+    "title": "节点与运行时",
+    "en": "Nodes & Runtime",
+    "children": 2
+  },
+  {
+    "depth": 2,
+    "path": "/k8s/api/nodes",
+    "title": "节点",
+    "en": "Nodes",
+    "children": 1
+  },
+  {
+    "depth": 1,
+    "path": "/k8s/api/namespaces",
+    "title": "名称空间",
+    "en": "Namespaces",
+    "children": 4
+  },
+  {
+    "depth": 2,
+    "path": "/k8s/api/namespaces",
+    "title": "名称空间",
+    "en": "Namespaces",
+    "children": 2
+  },
+  {
+    "depth": 2,
+    "path": "/k8s/api/limitranges",
+    "title": "限制范围",
+    "en": "Limit Ranges",
+    "children": 3
+  },
+  {
+    "depth": 2,
+    "path": "/k8s/api/resourcequotas",
+    "title": "资源配额",
+    "en": "Resource Quotas",
+    "children": 3
+  },
+  {
+    "depth": 2,
+    "path": "/k8s/api/serviceaccounts",
+    "title": "服务账户",
+    "en": "Service Accounts",
+    "children": 3
+  },
+  {
+    "depth": 0,
+    "path": "/k8s/workload",
+    "title": "工作负载",
+    "en": "Workloads",
+    "children": 9
+  },
+  {
+    "depth": 1,
+    "path": "/k8s/apps/deployments",
+    "title": "部署",
+    "en": "Deployments",
+    "children": 3
+  },
+  {
+    "depth": 1,
+    "path": "/k8s/apps/statefulsets",
+    "title": "有状态副本集",
+    "en": "Stateful Sets",
+    "children": 3
+  },
+  {
+    "depth": 1,
+    "path": "/k8s/autoscaling/horizontalpodautoscalers",
+    "title": "自动伸缩",
+    "en": "Pod Auto Scalers",
+    "children": 3
+  },
+  {
+    "depth": 1,
+    "path": "/k8s/apps/daemonsets",
+    "title": "守护进程集",
+    "en": "Daemon Sets",
+    "children": 3
+  },
+  {
+    "depth": 1,
+    "path": "/k8s/batch/jobs",
+    "title": "任务",
+    "en": "Jobs",
+    "children": 3
+  },
+  {
+    "depth": 1,
+    "path": "/k8s/batch/cronjobs",
+    "title": "定时任务",
+    "en": "Cron Jobs",
+    "children": 3
+  },
+  {
+    "depth": 1,
+    "path": "/k8s/api/pods",
+    "title": "容器组",
+    "en": "Pods",
+    "children": 1
+  },
+  {
+    "depth": 0,
+    "path": "/k8s/services-networking",
+    "title": "服务与网络",
+    "en": "Services & Networking",
+    "children": 4
+  },
+  {
+    "depth": 1,
+    "path": "/k8s/services-routing",
+    "title": "服务与路由",
+    "en": "Services & Routing",
+    "children": 3
+  },
+  {
+    "depth": 2,
+    "path": "/k8s/api/services",
+    "title": "服务",
+    "en": "Services",
+    "children": 3
+  },
+  {
+    "depth": 2,
+    "path": "/k8s/networking.k8s.io/ingresses",
+    "title": "路由",
+    "en": "Ingresses",
+    "children": 3
+  },
+  {
+    "depth": 2,
+    "path": "/k8s/networking.k8s.io/ingressclasses",
+    "title": "Ingress 类",
+    "en": "IngressClasses",
+    "children": 3
+  },
+  {
+    "depth": 1,
+    "path": "/k8s/gateway-api",
+    "title": "网关",
+    "en": "Gateway API",
+    "children": 8
+  },
+  {
+    "depth": 2,
+    "path": "/k8s/gateway.networking.k8s.io/gatewayclasses",
+    "title": "网关类",
+    "en": "GatewayClasses",
+    "children": 3
+  },
+  {
+    "depth": 2,
+    "path": "/k8s/gateway.networking.k8s.io/gateways",
+    "title": "网关",
+    "en": "Gateways",
+    "children": 3
+  },
+  {
+    "depth": 2,
+    "path": "/k8s/gateway.networking.k8s.io/httproutes",
+    "title": "HTTP 路由",
+    "en": "HTTP Routes",
+    "children": 3
+  },
+  {
+    "depth": 2,
+    "path": "/k8s/gateway.networking.k8s.io/tlsroutes",
+    "title": "TLS 路由",
+    "en": "TLS Routes",
+    "children": 3
+  },
+  {
+    "depth": 2,
+    "path": "/k8s/gateway.networking.k8s.io/tcproutes",
+    "title": "TCP 路由",
+    "en": "TCP Routes",
+    "children": 3
+  },
+  {
+    "depth": 2,
+    "path": "/k8s/gateway.networking.k8s.io/udproutes",
+    "title": "UDP 路由",
+    "en": "UDP Routes",
+    "children": 3
+  },
+  {
+    "depth": 2,
+    "path": "/k8s/gateway.networking.k8s.io/grpcroutes",
+    "title": "gRPC 路由",
+    "en": "GRPC Routes",
+    "children": 3
+  },
+  {
+    "depth": 2,
+    "path": "/k8s/gateway.networking.k8s.io/referencegrants",
+    "title": "跨命名空间引用授权",
+    "en": "Reference Grants",
+    "children": 3
+  },
+  {
+    "depth": 1,
+    "path": "/k8s/networking.k8s.io/networkpolicies",
+    "title": "网络策略",
+    "en": "Network Policies",
+    "children": 3
+  },
+  {
+    "depth": 0,
+    "path": "/k8s/config-storage",
+    "title": "配置与存储",
+    "en": "Config & Storage",
+    "children": 2
+  },
+  {
+    "depth": 1,
+    "path": "/k8s/api/config",
+    "title": "配置中心",
+    "en": "Config Center",
+    "children": 2
+  },
+  {
+    "depth": 2,
+    "path": "/k8s/api/configmaps",
+    "title": "配置字典",
+    "en": "Config Maps",
+    "children": 3
+  },
+  {
+    "depth": 2,
+    "path": "/k8s/api/secrets",
+    "title": "密文",
+    "en": "Secrets",
+    "children": 3
+  },
+  {
+    "depth": 1,
+    "path": "/k8s/storage",
+    "title": "存 储",
+    "en": "Storage",
+    "children": 9
+  },
+  {
+    "depth": 2,
+    "path": "/k8s/storage.k8s.io/storageclasses",
+    "title": "存储类",
+    "en": "Storage Classes",
+    "children": 3
+  },
+  {
+    "depth": 2,
+    "path": "/k8s/api/persistentvolumes",
+    "title": "存储卷",
+    "en": "Persistent Volumes",
+    "children": 3
+  },
+  {
+    "depth": 2,
+    "path": "/k8s/api/persistentvolumeclaims",
+    "title": "存储卷声明",
+    "en": "Persistent Volume Claims",
+    "children": 3
+  },
+  {
+    "depth": 0,
+    "path": "/k8s/cluster-resources",
+    "title": "集群资源",
+    "en": "Cluster Resources",
+    "children": 7
+  },
+  {
+    "depth": 1,
+    "path": "/k8s/rbac.authorization.k8s.io",
+    "title": "集群 RBAC",
+    "en": "Kubernetes RBAC",
+    "children": 4
+  },
+  {
+    "depth": 2,
+    "path": "/k8s/rbac.authorization.k8s.io/roles",
+    "title": "角色",
+    "en": "Roles",
+    "children": 3
+  },
+  {
+    "depth": 2,
+    "path": "/k8s/rbac.authorization.k8s.io/rolebindings",
+    "title": "角色绑定",
+    "en": "Role Bindings",
+    "children": 3
+  },
+  {
+    "depth": 2,
+    "path": "/k8s/rbac.authorization.k8s.io/clusterroles",
+    "title": "集群角色",
+    "en": "Cluster Roles",
+    "children": 3
+  },
+  {
+    "depth": 2,
+    "path": "/k8s/rbac.authorization.k8s.io/clusterrolebindings",
+    "title": "集群角色绑定",
+    "en": "Cluster Role Bindings",
+    "children": 3
+  },
+  {
+    "depth": 0,
+    "path": "/k8s/apiextensions.k8s.io",
+    "title": "定制资源",
+    "en": "Custom Resource",
+    "children": 1
+  },
+  {
+    "depth": 1,
+    "path": "/k8s/apiextensions.k8s.io/customresourcedefinitions",
+    "title": "定制资源定义",
+    "en": "Custom Resource Definition",
+    "children": 0
+  },
+  {
+    "depth": 0,
+    "path": "/app-management",
+    "title": "应用管理",
+    "en": "Application Management",
+    "children": 2
+  },
+  {
+    "depth": 1,
+    "path": "/helm/releases",
+    "title": "Helm Release",
+    "en": "Helm Releases",
+    "children": 9
+  },
+  {
+    "depth": 2,
+    "path": "/helm/releases/list",
+    "title": "Release 列表",
+    "en": "Release List",
+    "children": 0
+  },
+  {
+    "depth": 2,
+    "path": "/helm/marketplace/list",
+    "title": "市场浏览",
+    "en": "Browse Charts",
+    "children": 0
+  },
+  {
+    "depth": 1,
+    "path": "/cluster",
+    "title": "常用操作",
+    "en": "Frequent Operations",
+    "children": 3
+  },
+  {
+    "depth": 2,
+    "path": "/cluster/modify-version",
+    "title": "调整镜像版本",
+    "en": "Modify Image Tag",
+    "children": 0
+  },
+  {
+    "depth": 2,
+    "path": "/cluster/import",
+    "title": "导入 K8S 对象",
+    "en": "Import K8s Objects",
+    "children": 0
+  },
+  {
+    "depth": 2,
+    "path": "/cluster/export",
+    "title": "导出 K8S 对象",
+    "en": "Export K8s Objects",
+    "children": 0
+  },
+  {
+    "depth": 0,
+    "path": "/ops-observability",
+    "title": "运维与可观测",
+    "en": "Ops & Observability",
+    "children": 4
+  },
+  {
+    "depth": 1,
+    "path": "/k8s/resource-map",
+    "title": "资源全景图",
+    "en": "Resource Map",
+    "children": 0
+  },
+  {
+    "depth": 1,
+    "path": "/k8s/api/events",
+    "title": "事件",
+    "en": "Events",
+    "children": 0
+  },
+  {
+    "depth": 1,
+    "path": "/audit/event",
+    "title": "操作审计",
+    "en": "Audit Log",
+    "children": 0
+  },
+  {
+    "depth": 1,
+    "path": "/audit/policy",
+    "title": "审计策略",
+    "en": "Audit Policy",
+    "children": 0
+  },
+  {
+    "depth": 0,
+    "path": "/system-management",
+    "title": "系统管理",
+    "en": "System Administration",
+    "children": 2
+  },
+  {
+    "depth": 1,
+    "path": "/auth",
+    "title": "用户与权限",
+    "en": "Users and Roles",
+    "children": 3
+  },
+  {
+    "depth": 2,
+    "path": "/auth/users",
+    "title": "用户",
+    "en": "Users",
+    "children": 1
+  },
+  {
+    "depth": 2,
+    "path": "/auth/groups",
+    "title": "用户组",
+    "en": "Groups",
+    "children": 1
+  },
+  {
+    "depth": 2,
+    "path": "/auth/roles",
+    "title": "角色",
+    "en": "Roles",
+    "children": 1
+  },
+  {
+    "depth": 1,
+    "path": "/config",
+    "title": "设置",
+    "en": "Settings",
+    "children": 4
+  },
+  {
+    "depth": 2,
+    "path": "/config/systemconfigs",
+    "title": "系统设置",
+    "en": "System Settings",
+    "children": 0
+  },
+  {
+    "depth": 2,
+    "path": "/config/license",
+    "title": "授权文件",
+    "en": "License",
+    "children": 0
+  },
+  {
+    "depth": 2,
+    "path": "/config/health",
+    "title": "平台健康诊断",
+    "en": "Platform Health",
+    "children": 0
+  },
+  {
+    "depth": 2,
+    "path": "/config/backup",
+    "title": "配置备份",
+    "en": "Configuration Backup",
+    "children": 0
+  }
+]
