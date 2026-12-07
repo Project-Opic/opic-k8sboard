@@ -1,0 +1,24 @@
+# opic-k8sboard：Kuboard V4 兼容视图（后端/前端均部署在 141）
+http:
+  routers:
+    k8sboard-api:
+      rule: "Host(`k8sboard.opic-dev.ccoe.tech`) && (PathPrefix(`/api`) || PathPrefix(`/health`) || Path(`/metrics`))"
+      entryPoints: [websecure]
+      service: k8sboard-api
+      priority: 100
+      tls: {}
+    k8sboard-web:
+      rule: "Host(`k8sboard.opic-dev.ccoe.tech`)"
+      entryPoints: [websecure]
+      service: k8sboard-web
+      priority: 1
+      tls: {}
+  services:
+    k8sboard-api:
+      loadBalancer:
+        servers:
+          - url: "http://55.32.170.141:18091"
+    k8sboard-web:
+      loadBalancer:
+        servers:
+          - url: "http://55.32.170.141:18090"
