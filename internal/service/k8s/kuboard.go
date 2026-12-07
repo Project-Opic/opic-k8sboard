@@ -77,7 +77,7 @@ var kuboardResources = map[string]kuboardResourceDef{
 	},
 	"cronjobs": {
 		apiGroup: "batch", resource: "cronjobs", path: "/apis/batch/v1/namespaces/%s/cronjobs", allPath: "/apis/batch/v1/cronjobs",
-		namespaced: true, columns: []string{"Name", "Cluster", "Namespace", "Status", "Schedule", "Active Jobs", "Last Schedule", "Creation Time", "Operation"},
+		namespaced: true, columns: []string{"Name", "Cluster", "Namespace", "Schedule", "Active Jobs", "Last Schedule", "Creation Time", "Operation"},
 	},
 	"pods": {
 		apiGroup: "", resource: "pods", path: "/api/v1/namespaces/%s/pods", allPath: "/api/v1/pods",
@@ -554,7 +554,14 @@ func KuboardResourceList(q ResourceQuery) (map[string]any, error) {
 	}
 	rows, err := r.list(kuboardPath(def, q.Namespace))
 	if err != nil {
-		return nil, err
+		// 参照集群未安装可选 CRD（如 Gateway API）时仍返回该资源的空表结构，
+		// 让兼容视图保持与参照站一致的列语义，而不是回退到通用默认列。
+		var apiErr *K8sAPIError
+		if errors.As(err, &apiErr) && apiErr.Status == 404 {
+			rows = []map[string]any{}
+		} else {
+			return nil, err
+		}
 	}
 	items := make([]map[string]any, 0, len(rows))
 	needle := strings.ToLower(strings.TrimSpace(q.Q))
