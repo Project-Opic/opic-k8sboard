@@ -166,6 +166,9 @@ func PodFileUpload(clusterID int64, namespace, pod, container, remotePath string
 			return "", readErr
 		}
 	}
+	// v4 exec 子协议无按流关闭信号：发送 WebSocket 关闭帧后服务端会把
+	// stdin 管道关闭，tar 才能看到 EOF 完成解包。缺少这一步会永久挂起。
+	conn.SendClose()
 	return drainExecStatus(conn)
 }
 
