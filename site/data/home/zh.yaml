@@ -1,0 +1,41 @@
+sections: [hero, cards, cta]
+
+hero:
+  align: center
+  eyebrow: 'OPIC 技术底座 · Kuboard 兼容视图'
+  title_lines:
+    - words: [{ text: '保留熟悉的面板，' }]
+    - words: [{ text: '换掉分裂的底座。' }]
+  lead: '在同一套账号、权限与审计之上提供 Kuboard V4 兼容视图；25 张 kb_* 表承载缓存与契约，写操作仍回到底座治理链路。'
+  actions:
+    - { label: '阅读文档', url: docs/, icon: fa-solid fa-book, style: primary }
+    - { label: '查看架构决策', url: design/, icon: fa-solid fa-code-branch, style: ghost }
+
+cards:
+  eyebrow: 工程资产
+  title: '兼容视图文档与工程资产'
+  columns: 4
+  items:
+    - title: '文档'
+      desc: '定位、快速开始、架构、部署、运维、参考与 FAQ。'
+      icon: fa-solid fa-book-open
+      url: docs/
+    - title: '设计'
+      desc: 'ADR：兼容策略、缓存模型与变更入口。'
+      icon: fa-solid fa-code-branch
+      url: design/
+    - title: '贡献'
+      desc: 'SDD 工作流与两层工作记忆规范。'
+      icon: fa-solid fa-people-group
+      url: contribute/
+    - title: '博客'
+      desc: '发布公告与工程动态。'
+      icon: fa-solid fa-pen-nib
+      url: blog/
+
+cta:
+  title: '用熟悉的面板，接入统一的底座。'
+  text: '集群/命名空间选择、资源缓存、同步日志与 MCP 变更计划；账号、RBAC 与审计全部复用技术底座。'
+  label: '快速开始'
+  url: docs/quickstart/
+  style: primary
