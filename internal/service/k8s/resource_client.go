@@ -152,7 +152,13 @@ func (r *k8sREST) do(method, path string, body any, out any) error {
 		req.Header.Set("Authorization", "Bearer "+r.token)
 	}
 	if body != nil {
-		req.Header.Set("Content-Type", "application/json")
+		ct := "application/json"
+		if method == http.MethodPatch {
+			// K8s PATCH 要求 merge-patch/strategic-merge-patch/json-patch/apply；
+			// merge-patch+json 同时兼容核心资源、命名组资源与 CRD（BUG-K8S-03）。
+			ct = "application/merge-patch+json"
+		}
+		req.Header.Set("Content-Type", ct)
 	}
 	resp, err := r.client.Do(req)
 	if err != nil {
@@ -267,11 +273,18 @@ func (r *k8sREST) text(path string) (string, error) {
 }
 
 // nsPath 生成 namespaced / all-namespaces 路径。集群级资源忽略 namespace。
-func nsPath(namespace, namespaced, all string) string {
-	if strings.TrimSpace(namespace) != "" {
-		return "/api/v1/namespaces/" + namespace + namespaced
+// group 为空表示 core/v1（补 /api/v1），命名组（如 /apis/apps/v1）必须保留组前缀（BUG-K8S-01）。
+func nsPath(group, namespace, namespaced, all string) string {
+	if group == "" {
+		group = "/api/v1"
 	}
-	return all
+	if strings.TrimSpace(namespace) != "" {
+		return group + "/namespaces/" + namespace + namespaced
+	}
+	if strings.HasPrefix(all, "/api/") || strings.HasPrefix(all, "/apis/") {
+		return all
+	}
+	return group + all
 }
 
 // sortedKeys 保证 map 序列化后的展示顺序稳定（标签、注解、摘要）。

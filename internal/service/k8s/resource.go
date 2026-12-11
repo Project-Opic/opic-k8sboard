@@ -243,7 +243,7 @@ func formatBytes(v int64) string {
 // 可选组（HPA/PDB/RBAC）失败忽略，主组失败则整页报错，避免给出误导性的空列表。
 func resourceObjects(r *k8sREST, resource, namespace string) ([]map[string]any, error) {
 	items := make([]map[string]any, 0)
-	ns := func(group, namespaced, all string) string { return group + nsPath(namespace, namespaced, all) }
+	ns := func(group, namespaced, all string) string { return nsPath(group, namespace, namespaced, all) }
 	switch resource {
 	case "namespaces":
 		rows, err := r.list("/api/v1/namespaces")
@@ -288,7 +288,7 @@ func resourceObjects(r *k8sREST, resource, namespace string) ([]map[string]any, 
 				map[string]any{
 					"internal_ip": ip, "kubelet_version": jstr(info, "kubeletVersion"),
 					"runtime_version": jstr(info, "containerRuntimeVersion"),
-					"os_image": jstr(info, "osImage"), "architecture": jstr(info, "architecture"),
+					"os_image":        jstr(info, "osImage"), "architecture": jstr(info, "architecture"),
 					"conditions": conditionsOf(statusObj),
 				}))
 		}
@@ -697,8 +697,8 @@ func storageObjects(r *k8sREST, ns func(string, string, string) string, namespac
 			items = append(items, resourceItem(obj, "StorageClass", "Configured", "已配置",
 				orDash(jstr(obj, "provisioner")),
 				map[string]any{
-					"provisioner": jstr(obj, "provisioner"),
-					"reclaim_policy": jstr(obj, "reclaimPolicy"),
+					"provisioner":         jstr(obj, "provisioner"),
+					"reclaim_policy":      jstr(obj, "reclaimPolicy"),
 					"volume_binding_mode": jstr(obj, "volumeBindingMode"),
 				}))
 		}
@@ -711,7 +711,7 @@ func attachEvents(r *k8sREST, items []map[string]any, namespace, resource string
 	if !eventAttachResources[resource] {
 		return
 	}
-	events, err := r.list(nsPath(namespace, "/events", "/api/v1/events"))
+	events, err := r.list(nsPath("", namespace, "/events", "/api/v1/events"))
 	if err != nil {
 		return
 	}
@@ -838,24 +838,27 @@ func ResourceItem(clusterID int64, apiVersion, kind, namespace, name string) (ma
 }
 
 // apiVersion/kind → REST 路径。只放行已知类型，避免把用户输入的路径片段拼进 URL。
-var kindPaths = map[string]struct{ group, plural string; namespaced bool }{
+var kindPaths = map[string]struct {
+	group, plural string
+	namespaced    bool
+}{
 	"Namespace": {"", "namespaces", false}, "Node": {"", "nodes", false},
 	"Pod": {"", "pods", true}, "Service": {"", "services", true},
 	"ConfigMap": {"", "configmaps", true}, "Secret": {"", "secrets", true},
 	"ServiceAccount": {"", "serviceaccounts", true}, "PersistentVolumeClaim": {"", "persistentvolumeclaims", true},
 	"PersistentVolume": {"", "persistentvolumes", false},
-	"Deployment": {"/apis/apps/v1", "deployments", true},
-	"StatefulSet": {"/apis/apps/v1", "statefulsets", true},
-	"DaemonSet": {"/apis/apps/v1", "daemonsets", true},
-	"Job": {"/apis/batch/v1", "jobs", true}, "CronJob": {"/apis/batch/v1", "cronjobs", true},
+	"Deployment":       {"/apis/apps/v1", "deployments", true},
+	"StatefulSet":      {"/apis/apps/v1", "statefulsets", true},
+	"DaemonSet":        {"/apis/apps/v1", "daemonsets", true},
+	"Job":              {"/apis/batch/v1", "jobs", true}, "CronJob": {"/apis/batch/v1", "cronjobs", true},
 	"HorizontalPodAutoscaler": {"/apis/autoscaling/v2", "horizontalpodautoscalers", true},
-	"PodDisruptionBudget": {"/apis/policy/v1", "poddisruptionbudgets", true},
-	"Ingress": {"/apis/networking.k8s.io/v1", "ingresses", true},
-	"Role": {"/apis/rbac.authorization.k8s.io/v1", "roles", true},
-	"RoleBinding": {"/apis/rbac.authorization.k8s.io/v1", "rolebindings", true},
-	"ClusterRole": {"/apis/rbac.authorization.k8s.io/v1", "clusterroles", false},
-	"ClusterRoleBinding": {"/apis/rbac.authorization.k8s.io/v1", "clusterrolebindings", false},
-	"StorageClass": {"/apis/storage.k8s.io/v1", "storageclasses", false},
+	"PodDisruptionBudget":     {"/apis/policy/v1", "poddisruptionbudgets", true},
+	"Ingress":                 {"/apis/networking.k8s.io/v1", "ingresses", true},
+	"Role":                    {"/apis/rbac.authorization.k8s.io/v1", "roles", true},
+	"RoleBinding":             {"/apis/rbac.authorization.k8s.io/v1", "rolebindings", true},
+	"ClusterRole":             {"/apis/rbac.authorization.k8s.io/v1", "clusterroles", false},
+	"ClusterRoleBinding":      {"/apis/rbac.authorization.k8s.io/v1", "clusterrolebindings", false},
+	"StorageClass":            {"/apis/storage.k8s.io/v1", "storageclasses", false},
 }
 
 func objectPath(apiVersion, kind, namespace, name, subresource string) (string, error) {
@@ -988,9 +991,9 @@ func ResourceAction(clusterID int64, action string, data map[string]any) (map[st
 		job := map[string]any{
 			"apiVersion": "batch/v1", "kind": "Job",
 			"metadata": map[string]any{
-				"name": name + "-manual-" + strings.ToLower(time.Now().UTC().Format("150405")),
+				"name":      name + "-manual-" + strings.ToLower(time.Now().UTC().Format("150405")),
 				"namespace": namespace,
-				"labels": map[string]any{"k8smanager/manual-trigger": "true"},
+				"labels":    map[string]any{"k8smanager/manual-trigger": "true"},
 			},
 			"spec": template["spec"],
 		}
@@ -1036,6 +1039,24 @@ func ResourceAction(clusterID int64, action string, data map[string]any) (map[st
 }
 
 // ResourceCreate / ResourcePatch / ResourceDelete 对应上游单对象的 create/patch/delete。
+// resourceCreatePath 生成创建路径；core/v1（group 为空）必须显式补 /api/v1（BUG-K8S-02）。
+func resourceCreatePath(spec struct {
+	group, plural string
+	namespaced    bool
+}, namespace string) string {
+	base := spec.group
+	if base == "" {
+		base = "/api/v1"
+	}
+	if spec.namespaced {
+		if namespace == "" {
+			namespace = "default"
+		}
+		base += "/namespaces/" + namespace
+	}
+	return base + "/" + spec.plural
+}
+
 func ResourceCreate(clusterID int64, manifest map[string]any) (map[string]any, error) {
 	r, err := newK8sRESTForCluster(clusterID)
 	if err != nil {
@@ -1047,17 +1068,13 @@ func ResourceCreate(clusterID int64, manifest map[string]any) (map[string]any, e
 		return nil, fmt.Errorf("不支持创建的资源类型：%s", kind)
 	}
 	namespace := jstr(jmap(manifest["metadata"]), "namespace")
-	path := spec.group
-	if spec.namespaced {
-		if namespace == "" {
-			namespace = "default"
-			meta := jmap(manifest["metadata"])
-			meta["namespace"] = namespace
-			manifest["metadata"] = meta
-		}
-		path += "/namespaces/" + namespace
+	if spec.namespaced && namespace == "" {
+		namespace = "default"
+		meta := jmap(manifest["metadata"])
+		meta["namespace"] = namespace
+		manifest["metadata"] = meta
 	}
-	path += "/" + spec.plural
+	path := resourceCreatePath(spec, namespace)
 	var created map[string]any
 	if err := r.do(http.MethodPost, path, manifest, &created); err != nil {
 		return nil, err
