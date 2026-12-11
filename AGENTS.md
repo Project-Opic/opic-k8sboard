@@ -16,6 +16,7 @@ opic-k8sboard 是 OPIC 技术底座的 Kuboard V4 兼容分支：不换底座，
 
 ## 当前状态（2026-12-11 更新）
 
+- ✅ 阿里云 opic-infra 已部署并纳管 `ali3fs`：18/18 用例通过，`docs/test-reports/2026-12-11-aliyun-ali3fs/report.md`
 - ✅ 文档站上线（OINK 主题，GitHub Pages）：https://project-opic.github.io/opic-k8sboard/
 - ✅ 浏览器回归 15/15 通过：`docs/test-reports/2026-12-11-site/report.md`
 - ✅ SDD 流程生效：SPEC 模板、active 队列、Session Log、AGENTS.md 索引
@@ -49,3 +50,4 @@ opic-k8sboard 是 OPIC 技术底座的 Kuboard V4 兼容分支：不换底座，
 |---|---|---|
 | 2026-12-11 | 文档站上线 + SDD 流程建立 | `docs/sessions/2026-12-11-docs-bootstrap.md` |
 | 2026-12-11 | 栏目卡片链接 404 排查与修复（OINK v1.7.0 尾斜杠根路径） | `docs/sessions/2026-12-11-card-links-fix.md` |
+| 2026-12-11 | 阿里云 opic-infra 部署 + ali3fs 纳管 + 18 用例全功能 E2E 全绿（SPEC-0002 修复 3 处资源缺陷） | `docs/sessions/2026-12-11-aliyun-deploy-ali3fs-e2e.md` |

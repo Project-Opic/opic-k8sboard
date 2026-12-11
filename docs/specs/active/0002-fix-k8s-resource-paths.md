@@ -1,6 +1,6 @@
 # SPEC-0002：修复 K8s 资源组路径与写操作 Content-Type
 
-- 状态：active
+- 状态：done
 - 负责人：OPIC Platform
 - 日期：2026-12-11
 

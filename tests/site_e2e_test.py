@@ -8,6 +8,7 @@
 覆盖：首页/四大栏目/文档全量/ADR/搜索/外观/机读输出/品牌回根/双路径/栏目卡片点击/全站站内链接/JS 异常。
 """
 import html as html_mod
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 import sys
@@ -40,18 +41,32 @@ def esc(s):
 
 
 def http_get(path):
+    import subprocess
+    import tempfile
     url = BASE + path
     last = None
-    for _ in range(3):
+    for attempt in range(3):
+        fd, tmp = tempfile.mkstemp(prefix='e2e-http-')
+        os.close(fd)
         try:
-            req = urllib.request.Request(url, headers={'User-Agent': 'opic-site-e2e/1.0'})
-            with urllib.request.urlopen(req, timeout=60) as r:
-                return r.status, r.read().decode(errors='replace')
-        except urllib.error.HTTPError as e:
-            return e.code, e.read().decode(errors='replace')
+            proc = subprocess.run(
+                ['curl', '-sS', '-L', '-o', tmp, '-w', '%{http_code}',
+                 '--connect-timeout', '10', '--max-time', '25',
+                 '-A', 'opic-site-e2e/1.0', url],
+                capture_output=True, text=True, timeout=35)
+            code = int(proc.stdout.strip() or '0')
+            body = open(tmp, encoding='utf-8', errors='replace').read()
+            if code > 0:
+                return code, body
+            last = RuntimeError('curl failed: %s' % proc.stderr.strip()[:150])
         except Exception as e:
             last = e
-            time.sleep(3)
+        finally:
+            try:
+                os.unlink(tmp)
+            except OSError:
+                pass
+        time.sleep(2 + attempt * 2)
     raise last
 
 
@@ -428,10 +443,16 @@ def main():
         rows = []
         try:
             for idx_path, min_cards in [('/docs/', 9), ('/design/', 3), ('/contribute/', 2), ('/blog/', 1)]:
-                goto(idx_path)
+                resp = goto(idx_path)
                 page.wait_for_timeout(700)
                 cards = page.evaluate("""() => Array.from(document.querySelectorAll('.td-content-card a.td-content-card__title'))
                     .map(a => ({href: a.getAttribute('href'), title: a.textContent.trim()}))""")
+                if len(cards) < min_cards and (resp is None or resp.status != 200):
+                    page.wait_for_timeout(3000)
+                    resp = goto(idx_path)
+                    page.wait_for_timeout(800)
+                    cards = page.evaluate("""() => Array.from(document.querySelectorAll('.td-content-card a.td-content-card__title'))
+                        .map(a => ({href: a.getAttribute('href'), title: a.textContent.trim()}))""")
                 if len(cards) < min_cards:
                     c.fail('%s 卡片数 %d < %d' % (idx_path, len(cards), min_cards))
                     break
@@ -480,10 +501,13 @@ def main():
                     if u.path.startswith('/' + SLUG + '/') or u.path == '/' + SLUG:
                         all_links[u.path] = sp
             bad_links = []
-            for path in sorted(all_links):
-                code, _ = http_get(path.replace('/' + SLUG + '/', '/', 1))
-                if code != 200:
-                    bad_links.append((path, 'HTTP %s (来源 %s)' % (code, all_links[path])))
+            def _check(lp):
+                code, _ = http_get(lp.replace('/' + SLUG + '/', '/', 1))
+                return (lp, 'HTTP %s (来源 %s)' % (code, all_links[lp])) if code != 200 else None
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                for res in pool.map(_check, sorted(all_links)):
+                    if res:
+                        bad_links.append(res)
             rows = [('发现唯一站内链接', str(len(all_links)), 'PASS'),
                     ('非 200 链接数', str(len(bad_links)), 'PASS' if not bad_links else 'FAIL')]
             for lp, info in bad_links[:10]:

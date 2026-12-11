@@ -55,8 +55,8 @@ cd frontend && npm run dev       # :5173
 ## 验证
 
 - `curl -fsS http://localhost:9680/health/live`
-- `curl -fsS http://localhost:9680/api/v1/k8s/cluster.kuboard.cn/v4/cluster -H 'Authorization: Bearer <token>'`
-- `curl -fsS http://localhost:9680/api/v1/k8s/config.kuboard.cn/v4/kb-schema/self-check -H 'Authorization: Bearer <token>'`
+- `curl -fsS http://localhost:9680/api/cluster.kuboard.cn/v4/cluster -H 'Authorization: Bearer <token>'`
+- `curl -fsS http://localhost:9680/api/config.kuboard.cn/v4/kb-schema/self-check -H 'Authorization: Bearer <token>'`
 - `make test # 兼容路由与契约测试通过`
 
 ## 注意
