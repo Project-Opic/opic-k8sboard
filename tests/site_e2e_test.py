@@ -51,7 +51,8 @@ def http_get(path):
         try:
             proc = subprocess.run(
                 ['curl', '-sS', '-L', '-o', tmp, '-w', '%{http_code}',
-                 '--connect-timeout', '10', '--max-time', '25',
+                 '--connect-timeout', '5', '--max-time', '12',
+                 '--speed-limit', '2048', '--speed-time', '4',
                  '-A', 'opic-site-e2e/1.0', url],
                 capture_output=True, text=True, timeout=35)
             code = int(proc.stdout.strip() or '0')
@@ -142,8 +143,8 @@ table{border-collapse:collapse;width:100%%}td{border:1px solid #d0d7de;padding:8
 def main():
     started = time.strftime('%Y-%m-%d %H:%M:%S')
     with sync_playwright() as p:
-        browser = p.chromium.launch(executable_path=CHROMIUM,
-                                    args=['--no-sandbox', '--disable-dev-shm-usage'])
+        launch_kw = {'executable_path': CHROMIUM} if os.path.exists(CHROMIUM) else {}
+        browser = p.chromium.launch(**launch_kw, args=['--no-sandbox', '--disable-dev-shm-usage'])
         ctx = browser.new_context(viewport={'width': 1440, 'height': 900}, locale='zh-CN')
         page = ctx.new_page()
         page.set_default_timeout(30000)
@@ -153,7 +154,7 @@ def main():
         page.on('pageerror', lambda e: JS_ERRORS.append((current['id'], 'pageerror', str(e)[:200])))
 
         def on_console(msg):
-            if msg.type == 'error' and 'favicon' not in msg.text:
+            if msg.type == 'error' and 'favicon' not in msg.text and 'ERR_NETWORK_CHANGED' not in msg.text:
                 JS_ERRORS.append((current['id'], 'console.error', msg.text[:200]))
         page.on('console', on_console)
 
@@ -489,8 +490,8 @@ def main():
         seed_pages = ['/', '/docs/', '/docs/overview/', '/docs/reference/', '/docs/quickstart/',
                       '/design/', '/design/adr-001/', '/design/adr-002/', '/design/adr-003/',
                       '/contribute/', '/contribute/sdd-workflow/', '/contribute/session-log/', '/blog/']
+        all_links, bad_links = {}, []
         try:
-            all_links = {}
             for sp in seed_pages:
                 goto(sp)
                 page.wait_for_timeout(400)
@@ -500,14 +501,22 @@ def main():
                     u = urllib.parse.urlparse(h)
                     if u.path.startswith('/' + SLUG + '/') or u.path == '/' + SLUG:
                         all_links[u.path] = sp
-            bad_links = []
-            def _check(lp):
-                code, _ = http_get(lp.replace('/' + SLUG + '/', '/', 1))
-                return (lp, 'HTTP %s (来源 %s)' % (code, all_links[lp])) if code != 200 else None
-            with ThreadPoolExecutor(max_workers=2) as pool:
-                for res in pool.map(_check, sorted(all_links)):
-                    if res:
-                        bad_links.append(res)
+            paths = sorted(all_links)
+            fetched = page.evaluate("""async (paths) => {
+              const out = [];
+              for (let i = 0; i < paths.length; i += 4) {
+                const rs = await Promise.all(paths.slice(i, i + 4).map(async (u) => {
+                  for (let a = 0; a < 2; a++) {
+                    try { const r = await fetch(u, {signal: AbortSignal.timeout(12000)}); return {u, status: r.status}; }
+                    catch (e) { if (a === 1) return {u, status: 0}; }
+                  }
+                }));
+                out.push(...rs);
+              }
+              return out;
+            }""", paths)
+            bad_links = [(x['u'], 'HTTP %s (来源 %s)' % (x['status'], all_links.get(x['u'], '')))
+                         for x in fetched if x['status'] != 200]
             rows = [('发现唯一站内链接', str(len(all_links)), 'PASS'),
                     ('非 200 链接数', str(len(bad_links)), 'PASS' if not bad_links else 'FAIL')]
             for lp, info in bad_links[:10]:

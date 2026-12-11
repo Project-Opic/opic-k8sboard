@@ -18,7 +18,7 @@ opic-k8sboard 是 OPIC 技术底座的 Kuboard V4 兼容分支：不换底座，
 
 - ✅ 阿里云 opic-infra 已部署并纳管 `ali3fs`：18/18 用例通过，`docs/test-reports/2026-12-11-aliyun-ali3fs/report.md`
 - ✅ 文档站上线（OINK 主题，GitHub Pages）：https://project-opic.github.io/opic-k8sboard/
-- ✅ 浏览器回归 15/15 通过：`docs/test-reports/2026-12-11-site/report.md`
+- ✅ 浏览器回归 17/17 通过（含卡片点击与全站链接巡检）：`docs/test-reports/2026-12-11-site/report.md`
 - ✅ SDD 流程生效：SPEC 模板、active 队列、Session Log、AGENTS.md 索引
 - ✅ 25 张 kb_* 表、Kuboard V4 只读视图、缓存同步日志与 MCP 变更计划可用
 
